@@ -28,10 +28,6 @@
     {
       "source": "/datenschutz",
       "destination": "/index.html"
-    },
-    {
-      "source": "/rezepte/:id",
-      "destination": "/index.html"
     }
   ],
   "headers": [

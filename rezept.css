@@ -1,0 +1,279 @@
+/* ═══════════════════════════════════════════════════════════════
+   REZEPT-SEITEN (/rezepte/…) · Dunkelgrün-Gold wie der Anbrat-Guide
+   Alle Klassen beginnen mit .rz – nichts davon wirkt auf andere Seiten.
+   Mobile zuerst; ab 900px Zutaten links (klebend) und Schritte rechts.
+   ═══════════════════════════════════════════════════════════════ */
+body:has(.rz) { background: #111A14; }
+
+.rz {
+  --rz-bg: #111A14;
+  --rz-bg2: #1C2B22;
+  --rz-cream: #F5F1E8;
+  --rz-text: rgba(245, 241, 232, 0.8);
+  --rz-muted: rgba(245, 241, 232, 0.56);
+  --rz-gold: #C5B358;
+  --rz-gold-soft: #DCCB8A;
+  --rz-line: rgba(197, 179, 88, 0.22);
+  --rz-hair: rgba(245, 241, 232, 0.09);
+  --rz-card: rgba(245, 241, 232, 0.035);
+  --rz-sage: #9DBB9A;
+  --rz-beet: #B4415A;
+  background: var(--rz-bg);
+  color: var(--rz-text);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+}
+.rz-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+.rz strong, .rz b { color: var(--rz-cream); font-weight: 600; }
+
+.rz-kicker {
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: var(--rz-gold);
+  margin-bottom: 14px;
+}
+.rz-h2 { font-family: var(--font-serif); font-weight: 500; font-size: 2.25rem; line-height: 1.05; color: var(--rz-cream); }
+.rz-h2 em { font-style: italic; color: var(--rz-gold); }
+.rz-h2--big { font-size: clamp(2.5rem, 6vw, 4rem); margin-bottom: 28px; }
+
+/* ─── Kopf ─── */
+.rz-hero {
+  padding: clamp(104px, 14vw, 150px) 0 clamp(44px, 6vw, 72px);
+  background:
+    radial-gradient(700px 520px at 78% 40%, rgba(197, 179, 88, 0.14), transparent 70%),
+    radial-gradient(520px 420px at 10% 0%, rgba(180, 65, 90, 0.10), transparent 70%),
+    var(--rz-bg);
+}
+.rz-hero-grid { display: grid; gap: 36px; align-items: center; }
+.rz-back {
+  display: inline-flex; gap: 8px; margin-bottom: 26px; font-size: 0.875rem; color: var(--rz-muted);
+  transition: color var(--transition-fast);
+}
+.rz-back:hover { color: var(--rz-gold); }
+.rz-h1 {
+  font-family: var(--font-serif); font-weight: 500; color: var(--rz-cream);
+  font-size: clamp(3.4rem, 10vw, 6.6rem); line-height: 0.92; letter-spacing: -0.02em;
+}
+.rz-h1 em { display: block; font-style: italic; font-weight: 400; color: var(--rz-gold); }
+.rz-sub {
+  margin-top: 18px; font-size: 0.8125rem; font-weight: 500; letter-spacing: 0.26em; text-transform: uppercase; color: var(--rz-gold-soft);
+}
+.rz-lead { margin-top: 18px; max-width: 560px; font-size: 1.0625rem; }
+.rz-facts {
+  display: grid; grid-template-columns: repeat(2, 1fr); margin-top: 30px; max-width: 560px;
+  border-top: 1px solid var(--rz-line);
+}
+.rz-facts li { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--rz-line); }
+.rz-facts li:nth-child(odd) { padding-right: 16px; border-right: 1px solid var(--rz-line); }
+.rz-facts li:nth-child(even) { padding-left: 18px; }
+.rz-facts b { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; line-height: 1.1; }
+.rz-facts span { font-size: 0.8125rem; color: var(--rz-muted); }
+.rz-hero-img { justify-self: center; width: 100%; max-width: 420px; }
+.rz-hero-img img {
+  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 30px;
+  border: 1px solid var(--rz-line); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 8px rgba(197, 179, 88, 0.05);
+}
+.rz-hero-img figcaption { margin-top: 12px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 1.0625rem; color: var(--rz-muted); }
+
+/* ─── Ablauf auf einen Blick ─── */
+.rz-flow { border-top: 1px solid var(--rz-line); border-bottom: 1px solid var(--rz-line); background: var(--rz-bg2); }
+.rz-flow-list { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.rz-flow-list::before {
+  content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 36px; height: 1px; background: var(--rz-line);
+}
+.rz-flow-list a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 18px 4px 16px; text-align: center; }
+.rz-flow-n {
+  display: flex; align-items: center; justify-content: center; width: 38px; height: 38px; margin-bottom: 6px; border-radius: 50%;
+  border: 1px solid var(--rz-gold); background: var(--rz-bg2); color: var(--rz-gold); font-family: var(--font-serif); font-size: 1.25rem;
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+.rz-flow-list a:hover .rz-flow-n { background: var(--rz-gold); color: var(--rz-bg); }
+.rz-flow-list b { font-size: 0.875rem; font-weight: 600; line-height: 1.25; }
+.rz-flow-list small { font-size: 0.75rem; color: var(--rz-muted); }
+.rz-flow-wait .rz-flow-n { border-style: dashed; color: var(--rz-gold-soft); }
+.rz-flow-wait small { color: var(--rz-gold-soft); }
+
+/* ─── Zutaten + Schritte ─── */
+.rz-main { display: grid; gap: 44px; padding-top: 48px; padding-bottom: 80px; }
+
+.rz-ingr { padding: 26px 22px; border-radius: 26px; background: var(--rz-card); border: 1px solid var(--rz-line); }
+.rz-ingr-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.rz-hint { font-size: 0.75rem; color: var(--rz-muted); }
+.rz-group {
+  margin: 26px 0 8px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rz-gold);
+}
+
+/* Umschalter (Menge, Rote Bete) */
+.rz-seg { display: flex; flex-wrap: wrap; gap: 6px; border: 0; }
+.rz-seg-label { width: 100%; margin-bottom: 6px; font-size: 0.75rem; color: var(--rz-muted); }
+.rz-seg label { position: relative; flex: 1; min-width: 0; cursor: pointer; }
+.rz-seg input { position: absolute; opacity: 0; pointer-events: none; }
+.rz-seg span {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 52px; padding: 6px 8px;
+  border-radius: 14px; border: 1px solid var(--rz-hair); background: rgba(245, 241, 232, 0.03);
+  font-size: 0.875rem; font-weight: 600; color: var(--rz-cream); line-height: 1.2; text-align: center;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.rz-seg small { font-size: 0.6875rem; font-weight: 500; color: var(--rz-muted); }
+.rz-seg input:checked + span { background: var(--rz-gold); border-color: var(--rz-gold); color: #16211b; }
+.rz-seg input:checked + span small { color: rgba(22, 33, 27, 0.7); }
+.rz-seg input:focus-visible + span { outline: 2px solid var(--rz-gold); outline-offset: 2px; }
+.rz-seg--small { margin-bottom: 4px; }
+.rz-seg--small .rz-seg-label { width: auto; margin: 0 6px 0 0; align-self: center; }
+.rz-seg--small label { flex: 0 0 auto; }
+.rz-seg--small span { min-height: 34px; padding: 4px 14px; border-radius: 999px; font-size: 0.8125rem; }
+
+/* Zutatenliste zum Abhaken */
+.rz-list li + li { border-top: 1px solid var(--rz-hair); }
+.rz-list label { display: grid; grid-template-columns: 22px 76px 1fr; align-items: baseline; gap: 10px; padding: 11px 0; cursor: pointer; }
+.rz-list input {
+  appearance: none; -webkit-appearance: none; align-self: center; width: 20px; height: 20px; margin: 0; border-radius: 50%;
+  border: 1.5px solid var(--rz-line); cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+.rz-list input:checked {
+  border-color: var(--rz-gold);
+  background: var(--rz-gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2316211b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 8.5 6.5 11.5 12.5 4.5'/%3E%3C/svg%3E") center / 13px no-repeat;
+}
+.rz-list input:focus-visible { outline: 2px solid var(--rz-gold); outline-offset: 2px; }
+.rz-q { font-weight: 600; color: var(--rz-gold-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rz-n { color: var(--rz-cream); }
+.rz-n small { display: block; font-size: 0.8125rem; color: var(--rz-muted); line-height: 1.4; }
+.rz-list li.done .rz-q, .rz-list li.done .rz-n { opacity: 0.4; text-decoration: line-through; text-decoration-color: var(--rz-gold); }
+
+/* Schritte */
+.rz-steps > .rz-h2 { margin-bottom: 18px; }
+.rz-need { margin-bottom: 18px; }
+.rz-need-label { display: block; margin-bottom: 8px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--rz-gold); }
+.rz-need ul { display: flex; flex-wrap: wrap; gap: 6px; }
+.rz-need li { padding: 6px 12px; border-radius: 999px; border: 1px solid var(--rz-hair); background: var(--rz-card); font-size: 0.8125rem; color: var(--rz-cream); }
+.rz-step-list { display: flex; flex-direction: column; gap: 18px; }
+.rz-step {
+  scroll-margin-top: 96px; padding: 26px 22px; border-radius: 26px; background: var(--rz-card); border: 1px solid var(--rz-hair);
+}
+.rz-step--wait { border-style: dashed; border-color: var(--rz-line); }
+.rz-step-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.rz-step-n { font-family: var(--font-serif); font-size: 3.25rem; line-height: 1; color: var(--rz-gold); }
+.rz-time {
+  padding: 5px 12px; border-radius: 999px; border: 1px solid var(--rz-line); font-size: 0.8125rem; font-weight: 600; color: var(--rz-gold-soft);
+  white-space: nowrap;
+}
+.rz-step-h { margin: 10px 0 10px; font-family: var(--font-serif); font-size: 2rem; font-weight: 500; line-height: 1.1; color: var(--rz-cream); }
+.rz-step-p { font-size: 1.0625rem; }
+.rz-cue { margin-top: 14px; padding-left: 14px; border-left: 2px solid var(--rz-sage); font-size: 0.9375rem; }
+.rz-cue span { display: block; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rz-sage); }
+
+.rz-box { margin-top: 16px; padding: 14px 16px; border-radius: 16px; font-size: 0.9375rem; line-height: 1.55; }
+.rz-box-label { display: block; margin-bottom: 4px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; }
+.rz-box--tip { background: rgba(197, 179, 88, 0.08); border: 1px solid rgba(197, 179, 88, 0.2); }
+.rz-box--tip .rz-box-label { color: var(--rz-gold); }
+.rz-box--alt { background: rgba(157, 187, 154, 0.07); border: 1px solid rgba(157, 187, 154, 0.2); }
+.rz-box--alt .rz-box-label { color: var(--rz-sage); }
+.rz-box ul li { position: relative; padding-left: 16px; }
+.rz-box ul li + li { margin-top: 6px; }
+.rz-box ul li::before { content: "↺"; position: absolute; left: 0; top: 0; font-size: 0.8125rem; color: var(--rz-sage); }
+
+/* Marinierzeit-Skala */
+.rz-scale { margin-top: 18px; }
+.rz-scale-bar { height: 8px; border-radius: 999px; background: rgba(245, 241, 232, 0.06); overflow: hidden; }
+.rz-scale-bar span {
+  display: block; height: 100%; border-radius: inherit;
+  background: linear-gradient(90deg, rgba(180, 65, 90, 0.35), var(--rz-beet) 55%, #7A1F33);
+}
+.rz-scale-marks { display: flex; justify-content: space-between; margin-top: 8px; font-size: 0.75rem; color: var(--rz-muted); }
+.rz-scale-marks span { display: flex; flex-direction: column; }
+.rz-scale-marks span:nth-child(2) { align-items: center; }
+.rz-scale-marks span:last-child { align-items: flex-end; }
+.rz-scale-marks b { font-size: 0.875rem; }
+
+/* ─── Soße, Beilagen, Varianten ─── */
+.rz-sec { padding: clamp(64px, 9vw, 104px) 0; border-top: 1px solid var(--rz-hair); }
+.rz-sec--alt { background: var(--rz-bg2); }
+.rz-sec-lead { max-width: 640px; margin: -10px 0 28px; font-size: 1.0625rem; }
+.rz-badge {
+  display: inline-block; margin-bottom: 12px; padding: 4px 12px; border-radius: 999px; background: var(--rz-gold);
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #16211b;
+}
+.rz-sauce { display: grid; gap: 16px; }
+.rz-sauce-main {
+  padding: 28px 24px; border-radius: 26px; border: 1px solid var(--rz-line);
+  background: radial-gradient(420px 260px at 90% 0%, rgba(180, 65, 90, 0.16), transparent 70%), var(--rz-card);
+}
+.rz-sauce h3, .rz-card h3 { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; line-height: 1.15; color: var(--rz-cream); }
+.rz-mini-steps { counter-reset: rz; margin-top: 16px; }
+.rz-mini-steps li { counter-increment: rz; position: relative; padding: 0 0 12px 40px; font-size: 1rem; }
+.rz-mini-steps li::before {
+  content: counter(rz); position: absolute; left: 0; top: -1px; width: 26px; height: 26px; border-radius: 50%;
+  border: 1px solid var(--rz-gold); color: var(--rz-gold); font-family: var(--font-serif); font-size: 1rem; line-height: 24px; text-align: center;
+}
+.rz-note { margin-top: 4px; font-size: 0.875rem; color: var(--rz-muted); }
+.rz-sauce-alts { display: grid; gap: 16px; }
+.rz-sauce-alts article, .rz-card { padding: 22px 22px; border-radius: 22px; border: 1px solid var(--rz-hair); background: var(--rz-card); font-size: 0.9375rem; }
+.rz-taste { margin: 2px 0 8px; font-family: var(--font-serif); font-style: italic; font-size: 1.0625rem; color: var(--rz-gold-soft); }
+
+.rz-plate {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 22px; padding: 18px 22px; border-radius: 22px;
+  border: 1px solid var(--rz-line); background: rgba(197, 179, 88, 0.06);
+}
+.rz-plate .rz-badge { margin: 0; }
+.rz-plate p { font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.35; color: var(--rz-cream); }
+.rz-plate i { font-style: normal; color: var(--rz-gold); padding: 0 4px; }
+.rz-cards { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.rz-card h3 { margin-bottom: 8px; font-size: 1.5rem; }
+.rz-tags { color: var(--rz-cream); }
+.rz-pair { margin-top: 10px; font-size: 0.8125rem; color: var(--rz-gold-soft); }
+
+/* ─── Wo es den Pilz gibt ─── */
+.rz-cta {
+  padding: clamp(72px, 10vw, 120px) 0; text-align: center; border-top: 1px solid var(--rz-line);
+  background: radial-gradient(640px 380px at 50% 100%, rgba(197, 179, 88, 0.14), transparent 70%), var(--rz-bg);
+}
+.rz-cta-in { display: flex; flex-direction: column; align-items: center; }
+.rz-cta-in > p { max-width: 520px; font-size: 1.0625rem; }
+.rz-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.rz-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px;
+  border: 1px solid var(--rz-line); font-size: 0.9375rem; font-weight: 600; color: var(--rz-cream);
+  transition: border-color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+}
+.rz-btn:hover { border-color: var(--rz-gold); transform: translateY(-2px); }
+.rz-btn--gold { background: var(--rz-gold); border-color: var(--rz-gold); color: #16211b; }
+.rz-btn--gold:hover { background: var(--rz-gold-soft); }
+.rz-credit { margin-top: 28px; font-size: 0.8125rem; color: var(--rz-muted); }
+
+/* ─── Größere Bildschirme ─── */
+@media (min-width: 640px) {
+  .rz-facts { grid-template-columns: repeat(4, 1fr); }
+  .rz-facts li, .rz-facts li:nth-child(odd), .rz-facts li:nth-child(even) { padding: 14px 16px; border-right: 1px solid var(--rz-line); }
+  .rz-facts li:first-child { padding-left: 0; }
+  .rz-facts li:last-child { border-right: 0; }
+  .rz-step, .rz-ingr { padding: 30px 30px; }
+  .rz-sauce-alts { grid-template-columns: 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .rz-hero-grid { grid-template-columns: 1.2fr 0.8fr; gap: 56px; }
+  .rz-main { grid-template-columns: 380px minmax(0, 1fr); gap: 56px; align-items: start; padding-top: 64px; }
+  .rz-list label { padding: 8px 0; }
+  .rz-step { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 8px; padding: 30px 32px 30px 26px; }
+  .rz-step-top { grid-row: span 9; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 14px; }
+  .rz-step-n { font-size: 4rem; }
+  .rz-step-h { margin-top: 0; }
+  .rz-sauce { grid-template-columns: 1.15fr 1fr; align-items: start; }
+  .rz-sauce-alts { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 900px) and (min-height: 1120px) {
+  .rz-ingr { position: sticky; top: 96px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rz * { transition: none !important; }
+}
+
+/* ─── Drucken: nur das Rezept ─── */
+@media print {
+  .site-header, .site-footer, .grain-overlay, .rz-flow, .rz-cta, .rz-back, .rz-hint, .rz-hero-img { display: none !important; }
+  body:has(.rz), .rz, .rz-hero, .rz-sec, .rz-sec--alt { background: #fff !important; }
+  .rz, .rz * { color: #16211b !important; border-color: #ccc !important; box-shadow: none !important; }
+  .rz-hero { padding: 0 0 12px; }
+  .rz-main { display: block; padding: 0; }
+  .rz-ingr { position: static; max-height: none; margin-bottom: 18px; }
+  .rz-step, .rz-card, .rz-sauce-main { break-inside: avoid; }
+}

@@ -2649,6 +2649,81 @@ button {
   margin: 0;
 }
 
+/* Rezept-Karte unter dem Anbrat-Guide → /rezepte/… */
+.anbrat-recipe {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 640px;
+  margin: 2.5rem auto 0;
+  padding: 1rem 1.25rem 1rem 1rem;
+  border: 1px solid rgba(197, 179, 88, 0.3);
+  border-radius: 22px;
+  background: rgba(245, 241, 232, 0.04);
+  transition: border-color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
+}
+
+.anbrat-recipe:hover {
+  border-color: var(--gold);
+  background: rgba(197, 179, 88, 0.07);
+  transform: translateY(-2px);
+}
+
+.anbrat-recipe-img {
+  flex: 0 0 84px;
+  width: 84px;
+  height: 84px;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.anbrat-recipe-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.anbrat-recipe-kicker {
+  font-size: 0.625rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.anbrat-recipe-title {
+  font-family: var(--font-serif);
+  font-size: 1.625rem;
+  line-height: 1.1;
+  color: var(--soft-cream);
+}
+
+.anbrat-recipe-sub {
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: rgba(245, 241, 232, 0.6);
+}
+
+.anbrat-recipe-go {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--deep-forest);
+  font-size: 1.125rem;
+}
+
+@media (max-width: 520px) {
+  .anbrat-recipe-img { flex-basis: 64px; width: 64px; height: 64px; }
+  .anbrat-recipe-go { display: none; }
+}
+
 .anbrat-result-quote em {
   font-style: italic;
   color: var(--gold);
