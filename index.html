@@ -113,6 +113,7 @@
     rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="rezept-karten.css" />
   <link rel="stylesheet" href="philosophie.css" />
   <link rel="stylesheet" href="signaturpilze.css" />
   <link rel="stylesheet" href="wochenmarkt.css" />
@@ -136,7 +137,7 @@
         <li><a href="#pilz-essenz" class="nav-link">Pilze</a></li>
         <li><a href="#process" class="nav-link">Prozess</a></li>
         <li><a href="#termine" class="nav-link">Termine</a></li>
-        <li><a href="#anbraten" class="nav-link">Anbraten</a></li>
+        <li><a href="#rezepte" class="nav-link">Rezepte</a></li>
         <li><a href="#film" class="nav-link">Film</a></li>
         <li><a href="#myzel-wege" class="nav-link">Partnerschaft</a></li>
         <li><a href="#contact" class="nav-link nav-link--cta">Kontakt</a></li>
@@ -175,7 +176,7 @@
         </p>
         <div class="hero-cta-group fade-up" style="--delay: 0.8s">
           <a href="#signaturpilze" class="btn btn-primary" id="cta-discover">Entdecke unsere Pilze</a>
-          <a href="#anbraten" class="btn btn-secondary" id="cta-recipes">Zum Anbrat-Guide</a>
+          <a href="#rezepte" class="btn btn-secondary" id="cta-recipes">Zu den Rezepten</a>
         </div>
       </div>
       <div class="hero-scroll-indicator fade-up" style="--delay: 1.2s">
@@ -997,108 +998,60 @@
     </section>
 
     <!-- ═══════════════════════════════════════════ -->
-    <!-- SECTION 6 – ANBRAT-GUIDE -->
+    <!-- SECTION 6 – REZEPTE · Karten → /rezepte/… · Styles: rezept-karten.css -->
+    <!-- Neues Rezept: Karte hier und in rezepte/index.html ergänzen -->
     <!-- ═══════════════════════════════════════════ -->
-    <section id="anbraten" class="anbrat-section">
-      <div class="section-container">
-        <div class="anbrat-header reveal-up">
-          <span class="section-label anbrat-label">Der Anbrat-Guide</span>
-          <h2 class="section-headline anbrat-headline">
-            Kastanienseitlinge braten
-            <em class="anbrat-headline-em">— herzhaft wie Fleisch</em>
-          </h2>
-          <p class="anbrat-intro">Vier Schritte zum perfekten Pilz. Saftig, aromatisch, mit feiner Kruste und fast fleischähnlicher Konsistenz.</p>
+    <section id="rezepte" class="rk-section" aria-labelledby="rk-home-h">
+      <span id="anbraten" class="rk-anchor" aria-hidden="true"></span>
+      <div class="rk-wrap">
+        <header class="rk-head reveal-up">
+          <span class="rk-label">Rezepte aus der Hofküche</span>
+          <h2 id="rk-home-h" class="rk-h2">Gehobene Küche, <em>nach Hause gebracht</em></h2>
+          <p class="rk-intro">Unsere Hausrezepte – Schritt für Schritt erklärt, mit Mengen, Tipps und Alternativen. Komponiert für erntefrische Pilze vom Hof.</p>
+        </header>
+        <div class="rk-grid reveal-up">
+          <a class="rk rk--feature" href="/rezepte/lions-mane-steak.html" data-cat="haupt"><span class="rk-badge">Neu</span>
+            <span class="rk-img"><img src="/img/rezept-lions-mane-steak.jpg" width="335" height="597" alt="" loading="lazy" /></span>
+            <span class="rk-body">
+              <span class="rk-meta">Hauptgericht · Hausrezept Nº 3</span>
+              <span class="rk-title">Lion's Mane Steak</span>
+              <span class="rk-sub">Gepresst, mariniert, gegrillt – das vegane Pilzsteak, das aussieht wie ein Ribeye.</span>
+              <span class="rk-steps"><span><i>1</i>Pressen</span><span><i>2</i>Marinieren</span><span><i>3</i>Grillen</span></span>
+              <span class="rk-facts"><span>30 Min. aktiv</span><span>6–24 Std. marinieren</span><span>Vegan</span></span>
+              <span class="rk-go">Zum Rezept <span aria-hidden="true">→</span></span>
+            </span>
+          </a>
+          <a class="rk" href="/rezepte/cremige-pilzsuppe.html" data-cat="suppe">
+            <span class="rk-img"><img src="/img/rezept-pilzsuppe.jpg" width="700" height="619" alt="" loading="lazy" /></span>
+            <span class="rk-body">
+              <span class="rk-meta">Suppe · Hausrezept Nº 1</span>
+              <span class="rk-title">Cremige Pilzsuppe</span>
+              <span class="rk-sub">Herzhaft, aromatisch und wunderbar cremig – mit Weißwein, Thymian und Wacholder.</span>
+              <span class="rk-facts"><span>1½–2 Std.</span><span>3 Personen</span></span>
+            </span>
+          </a>
+          <a class="rk" href="/rezepte/tagliatelle-pilze.html" data-cat="pasta">
+            <span class="rk-img"><img src="/img/rezept-tagliatelle.jpg" width="700" height="619" alt="" loading="lazy" /></span>
+            <span class="rk-body">
+              <span class="rk-meta">Pasta · Hausrezept Nº 2</span>
+              <span class="rk-title">Tagliatelle mit Pilzen</span>
+              <span class="rk-sub">Mit karamellisierter Sahne, Parmesan und frischer Zitronennote.</span>
+              <span class="rk-facts"><span>45 Min.</span><span>4 Personen</span></span>
+            </span>
+          </a>
+          <a class="rk" href="/rezepte/pilze-anbraten.html" data-cat="basis">
+            <span class="rk-img"><img src="/img/kastanienseitling.jpg" width="900" height="900" alt="" loading="lazy" /></span>
+            <span class="rk-body">
+              <span class="rk-meta">Grundrezept</span>
+              <span class="rk-title">Pilze richtig anbraten</span>
+              <span class="rk-sub">Der Anbrat-Guide: vier Schritte zu Kruste, Saft und fast fleischähnlichem Biss.</span>
+              <span class="rk-facts"><span>15 Min.</span><span>4 Schritte</span></span>
+            </span>
+          </a>
         </div>
-
-        <ol class="anbrat-timeline">
-          <li class="anbrat-step reveal-up" style="--delay: 0.1s">
-            <div class="anbrat-step-marker" aria-hidden="true">
-              <span class="anbrat-step-num">01</span>
-              <span class="anbrat-step-line"></span>
-            </div>
-            <div class="anbrat-step-body">
-              <span class="anbrat-step-kicker">Schneiden</span>
-              <p class="anbrat-step-text">Die Kastanienseitlinge in Streifen schneiden – am besten quer zu den Lamellen. So entsteht die besonders schöne, fleischige Struktur.</p>
-              <p class="anbrat-step-tip">
-                <span class="anbrat-tip-label">Trick</span>
-                Pilz mit dem Stiel nach oben drehen und in gewünschte Streifen schneiden.
-              </p>
-            </div>
-          </li>
-
-          <li class="anbrat-step reveal-up" style="--delay: 0.2s">
-            <div class="anbrat-step-marker" aria-hidden="true">
-              <span class="anbrat-step-num">02</span>
-              <span class="anbrat-step-line"></span>
-            </div>
-            <div class="anbrat-step-body">
-              <span class="anbrat-step-kicker">Scharf anbraten</span>
-              <p class="anbrat-step-text">Pfanne sehr stark erhitzen — wie für ein Steak. Etwas Öl dazugeben, Pilze direkt in die heiße Pfanne legen. In Ruhe braten, nur gelegentlich wenden.</p>
-              <p class="anbrat-step-tip">
-                <span class="anbrat-tip-label">Achte auf</span>
-                Das natürliche Wasser tritt aus – die Pilze garen fast im eigenen Saft. Genau so soll es sein.
-              </p>
-            </div>
-          </li>
-
-          <li class="anbrat-step reveal-up" style="--delay: 0.3s">
-            <div class="anbrat-step-marker" aria-hidden="true">
-              <span class="anbrat-step-num">03</span>
-              <span class="anbrat-step-line"></span>
-            </div>
-            <div class="anbrat-step-body">
-              <span class="anbrat-step-kicker">Kruste & Würze</span>
-              <p class="anbrat-step-text">Sobald das Wasser verdampft ist, beginnen die Pilze zu bräunen. Noch etwas Öl zugeben und weiterbraten, bis sich eine schöne Kruste bildet. Anschließend mit Salz, Pfeffer und Gewürzen nach Wahl abschmecken.</p>
-
-              <div class="anbrat-spices">
-                <span class="anbrat-spices-label">Besonders gut passen</span>
-                <div class="anbrat-spice-tags">
-                  <span class="flavor-tag">Paprika</span>
-                  <span class="flavor-tag">Kreuzkümmel</span>
-                  <span class="flavor-tag">Muskat</span>
-                  <span class="flavor-tag">Curry</span>
-                  <span class="flavor-tag">Kurkuma</span>
-                  <span class="flavor-tag">Prise Zimt</span>
-                </div>
-              </div>
-            </div>
-          </li>
-
-          <li class="anbrat-step reveal-up" style="--delay: 0.4s">
-            <div class="anbrat-step-marker anbrat-step-marker--last" aria-hidden="true">
-              <span class="anbrat-step-num">04</span>
-            </div>
-            <div class="anbrat-step-body">
-              <span class="anbrat-step-kicker">Veredeln</span>
-              <p class="anbrat-step-text">Zum Abschluss mit etwas Weißwein oder weißem Balsamico ablöschen und kurz weiterbraten. Wer mag: eine Prise Chili zur Schärfe, ein Hauch Honig oder Agavendicksaft für leichte Karamellisierung – oder ein kleines Stück Butter für ein besonders saftiges, aromatisches Ergebnis.</p>
-
-              <div class="anbrat-finishes">
-                <span class="anbrat-spices-label">Deine Finishes</span>
-                <div class="anbrat-finish-grid">
-                  <div class="anbrat-finish-chip"><span class="anbrat-finish-name">Weißwein</span><span class="anbrat-finish-note">klassisch</span></div>
-                  <div class="anbrat-finish-chip"><span class="anbrat-finish-name">Balsamico</span><span class="anbrat-finish-note">fein-säuerlich</span></div>
-                  <div class="anbrat-finish-chip"><span class="anbrat-finish-name">Chili</span><span class="anbrat-finish-note">Schärfe</span></div>
-                  <div class="anbrat-finish-chip"><span class="anbrat-finish-name">Honig</span><span class="anbrat-finish-note">Karamell</span></div>
-                  <div class="anbrat-finish-chip"><span class="anbrat-finish-name">Butter</span><span class="anbrat-finish-note">saftig</span></div>
-                </div>
-              </div>
-            </div>
-          </li>
-        </ol>
-
-        <div class="anbrat-result reveal-up">
-          <span class="anbrat-result-label">Das Ergebnis</span>
-          <p class="anbrat-result-quote">So werden die Kastanienseitlinge wunderbar herzhaft, saftig und entwickeln eine angenehme, <em>fast fleischähnliche Konsistenz</em>.</p>
+        <div class="rk-more reveal-up">
+          <a class="rk-all" href="/rezepte/">Alle Rezepte ansehen <span aria-hidden="true">→</span></a>
         </div>
-        <a class="anbrat-recipe reveal-up" href="rezepte/lions-mane-steak.html">
-          <img class="anbrat-recipe-img" src="img/lions-mane.jpg" width="84" height="84" alt="" loading="lazy" />
-          <span class="anbrat-recipe-text">
-            <span class="anbrat-recipe-kicker">Neues Rezept</span>
-            <span class="anbrat-recipe-title">Lion's Mane Steak</span>
-            <span class="anbrat-recipe-sub">Gepresst, mariniert, gegrillt – das Pilzsteak, das aussieht wie ein Ribeye.</span>
-          </span>
-          <span class="anbrat-recipe-go" aria-hidden="true">→</span>
-        </a>
       </div>
     </section>
 

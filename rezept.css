@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
-   REZEPT-SEITEN (/rezepte/…) · Dunkelgrün-Gold wie der Anbrat-Guide
+   REZEPT-SEITEN (/rezepte/…) · Dunkelgrün-Gold, Elemente aus dem Rezeptflyer
+   (Hausrezept Nº, Das Herzstück, Das Geheimnis, Guten Appetit + Siegel)
    Alle Klassen beginnen mit .rz – nichts davon wirkt auf andere Seiten.
    Mobile zuerst; ab 900px Zutaten links (klebend) und Schritte rechts.
    ═══════════════════════════════════════════════════════════════ */
@@ -18,12 +19,13 @@ body:has(.rz) { background: #111A14; }
   --rz-card: rgba(245, 241, 232, 0.035);
   --rz-sage: #9DBB9A;
   --rz-beet: #B4415A;
+  --rz-pad: clamp(18px, 5vw, 48px);
   background: var(--rz-bg);
   color: var(--rz-text);
   font-family: var(--font-sans);
   line-height: 1.65;
 }
-.rz-wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(18px, 5vw, 48px); }
+.rz-wrap { max-width: 1180px; margin: 0 auto; padding: 0 var(--rz-pad); }
 .rz strong, .rz b { color: var(--rz-cream); font-weight: 600; }
 
 .rz-kicker {
@@ -64,20 +66,24 @@ body:has(.rz) { background: #111A14; }
 .rz-facts li { display: flex; flex-direction: column; padding: 14px 0; border-bottom: 1px solid var(--rz-line); }
 .rz-facts li:nth-child(odd) { padding-right: 16px; border-right: 1px solid var(--rz-line); }
 .rz-facts li:nth-child(even) { padding-left: 18px; }
-.rz-facts b { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; line-height: 1.1; }
+.rz-facts b { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 500; line-height: 1.1; white-space: nowrap; }
 .rz-facts span { font-size: 0.8125rem; color: var(--rz-muted); }
 .rz-hero-img { justify-self: center; width: 100%; max-width: 420px; }
 .rz-hero-img img {
-  width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 30px;
+  width: 100%; height: auto; object-fit: cover; border-radius: 30px;
   border: 1px solid var(--rz-line); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.8), 0 0 0 8px rgba(197, 179, 88, 0.05);
 }
+.rz-hero-img--tall { max-width: 360px; }
+.rz-hero-img--tall img { aspect-ratio: 4 / 5; }
 .rz-hero-img figcaption { margin-top: 12px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 1.0625rem; color: var(--rz-muted); }
 
 /* ─── Ablauf auf einen Blick ─── */
 .rz-flow { border-top: 1px solid var(--rz-line); border-bottom: 1px solid var(--rz-line); background: var(--rz-bg2); }
-.rz-flow-list { display: grid; grid-template-columns: repeat(4, 1fr); position: relative; }
+.rz-flow-list { --n: 4; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); position: relative; }
 .rz-flow-list::before {
-  content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 36px; height: 1px; background: var(--rz-line);
+  content: ""; position: absolute; top: 36px; height: 1px; background: var(--rz-line);
+  left: calc(var(--rz-pad) + (100% - 2 * var(--rz-pad)) / (2 * var(--n)));
+  right: calc(var(--rz-pad) + (100% - 2 * var(--rz-pad)) / (2 * var(--n)));
 }
 .rz-flow-list a { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 18px 4px 16px; text-align: center; }
 .rz-flow-n {
@@ -90,6 +96,23 @@ body:has(.rz) { background: #111A14; }
 .rz-flow-list small { font-size: 0.75rem; color: var(--rz-muted); }
 .rz-flow-wait .rz-flow-n { border-style: dashed; color: var(--rz-gold-soft); }
 .rz-flow-wait small { color: var(--rz-gold-soft); }
+
+/* Sechs Schritte: am Handy zwei Reihen à drei */
+@media (max-width: 639px) {
+  .rz-flow-list--6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .rz-flow-list--6::before { display: none; }
+}
+
+/* Das Geheimnis (aus dem Flyer) */
+.rz-secret {
+  padding: clamp(28px, 4vw, 40px) 0; text-align: center; border-bottom: 1px solid var(--rz-line);
+  background: radial-gradient(600px 160px at 50% 0%, rgba(197, 179, 88, 0.1), transparent 70%), var(--rz-bg);
+}
+.rz-secret .rz-kicker { margin-bottom: 10px; }
+.rz-secret p:last-child {
+  max-width: 760px; margin: 0 auto; font-family: var(--font-serif); font-size: clamp(1.375rem, 2.6vw, 1.875rem); line-height: 1.3; color: var(--rz-cream);
+}
+.rz-secret em { font-style: italic; color: var(--rz-gold); }
 
 /* ─── Zutaten + Schritte ─── */
 .rz-main { display: grid; gap: 44px; padding-top: 48px; padding-bottom: 80px; }
@@ -121,9 +144,19 @@ body:has(.rz) { background: #111A14; }
 .rz-seg--small label { flex: 0 0 auto; }
 .rz-seg--small span { min-height: 34px; padding: 4px 14px; border-radius: 999px; font-size: 0.8125rem; }
 
+/* Das Herzstück: die Pilze */
+.rz-heart {
+  margin: 22px 0 4px; padding: 18px 18px 16px; border-radius: 18px; border: 1px solid rgba(197, 179, 88, 0.32);
+  background: linear-gradient(135deg, rgba(197, 179, 88, 0.14), rgba(197, 179, 88, 0.03));
+}
+.rz-heart .rz-group { margin: 0 0 8px; }
+.rz-heart .rz-q { display: block; font-family: var(--font-serif); font-size: 2.25rem; font-weight: 500; line-height: 1.05; color: var(--rz-gold); white-space: normal; }
+.rz-heart-name { display: block; margin-top: 2px; font-family: var(--font-serif); font-size: 1.375rem; line-height: 1.2; color: var(--rz-cream); }
+.rz-heart-note { margin-top: 8px; font-size: 0.8125rem; line-height: 1.45; color: var(--rz-muted); }
+
 /* Zutatenliste zum Abhaken */
 .rz-list li + li { border-top: 1px solid var(--rz-hair); }
-.rz-list label { display: grid; grid-template-columns: 22px 76px 1fr; align-items: baseline; gap: 10px; padding: 11px 0; cursor: pointer; }
+.rz-list label { display: grid; grid-template-columns: 22px 92px 1fr; align-items: baseline; gap: 10px; padding: 11px 0; cursor: pointer; }
 .rz-list input {
   appearance: none; -webkit-appearance: none; align-self: center; width: 20px; height: 20px; margin: 0; border-radius: 50%;
   border: 1.5px solid var(--rz-line); cursor: pointer; transition: background var(--transition-fast), border-color var(--transition-fast);
@@ -134,6 +167,7 @@ body:has(.rz) { background: #111A14; }
 }
 .rz-list input:focus-visible { outline: 2px solid var(--rz-gold); outline-offset: 2px; }
 .rz-q { font-weight: 600; color: var(--rz-gold-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rz-list .rz-q { white-space: normal; line-height: 1.3; }
 .rz-n { color: var(--rz-cream); }
 .rz-n small { display: block; font-size: 0.8125rem; color: var(--rz-muted); line-height: 1.4; }
 .rz-list li.done .rz-q, .rz-list li.done .rz-n { opacity: 0.4; text-decoration: line-through; text-decoration-color: var(--rz-gold); }
@@ -169,6 +203,25 @@ body:has(.rz) { background: #111A14; }
 .rz-box ul li { position: relative; padding-left: 16px; }
 .rz-box ul li + li { margin-top: 6px; }
 .rz-box ul li::before { content: "↺"; position: absolute; left: 0; top: 0; font-size: 0.8125rem; color: var(--rz-sage); }
+
+/* Gewürze & Finishes (Anbrat-Guide) */
+.rz-sublabel { display: block; margin-top: 18px; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--rz-gold); }
+.rz-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.rz-chips li { padding: 6px 13px; border-radius: 999px; border: 1px solid var(--rz-line); background: rgba(197, 179, 88, 0.06); font-size: 0.875rem; color: var(--rz-cream); }
+.rz-finish { display: grid; grid-template-columns: repeat(auto-fill, minmax(116px, 1fr)); gap: 8px; margin-top: 10px; }
+.rz-finish li { display: flex; flex-direction: column; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--rz-hair); background: var(--rz-card); }
+.rz-finish b { font-family: var(--font-serif); font-size: 1.1875rem; font-weight: 500; }
+.rz-finish span { font-size: 0.75rem; color: var(--rz-gold-soft); }
+.rz-result { margin-top: 26px; padding: 26px 10px; text-align: center; border-top: 1px solid var(--rz-line); border-bottom: 1px solid var(--rz-line); }
+.rz-result .rz-kicker { margin-bottom: 8px; }
+.rz-result p:last-child { font-family: var(--font-serif); font-size: clamp(1.25rem, 2.2vw, 1.5rem); line-height: 1.45; color: var(--rz-cream); }
+.rz-result em { font-style: italic; color: var(--rz-gold); }
+
+/* Guten Appetit + Siegel */
+.rz-appetit { display: flex; align-items: center; gap: 18px; margin-top: 30px; padding: 0 4px; }
+.rz-seal { flex: 0 0 96px; width: 96px; height: 96px; color: var(--rz-gold); }
+.rz-appetit b { display: block; font-family: var(--font-serif); font-size: 2.125rem; font-style: italic; font-weight: 500; line-height: 1.05; }
+.rz-appetit span { font-size: 0.9375rem; color: var(--rz-muted); }
 
 /* Marinierzeit-Skala */
 .rz-scale { margin-top: 18px; }
@@ -220,6 +273,23 @@ body:has(.rz) { background: #111A14; }
 .rz-tags { color: var(--rz-cream); }
 .rz-pair { margin-top: 10px; font-size: 0.8125rem; color: var(--rz-gold-soft); }
 
+.rz-more-all { margin-top: 28px; text-align: center; }
+
+/* ─── Übersicht /rezepte ─── */
+.rz-hero--index { padding-bottom: clamp(28px, 4vw, 44px); text-align: center; }
+.rz-hero--index .rz-h1 em { display: inline; }
+.rz-hero--index .rz-lead { margin-left: auto; margin-right: auto; }
+.rz-sec--index { padding-top: clamp(28px, 4vw, 40px); border-top: 0; }
+.rz-filter { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: clamp(24px, 4vw, 36px); }
+.rz-filter button {
+  min-height: 42px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--rz-hair); background: var(--rz-card);
+  font: 600 0.875rem/1 var(--font-sans); color: var(--rz-cream); cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+.rz-filter button:hover { border-color: var(--rz-gold); }
+.rz-filter button[aria-pressed="true"] { background: var(--rz-gold); border-color: var(--rz-gold); color: #16211b; }
+.rz-filter small { margin-left: 4px; font-size: 0.75rem; font-weight: 500; opacity: 0.65; }
+
 /* ─── Wo es den Pilz gibt ─── */
 .rz-cta {
   padding: clamp(72px, 10vw, 120px) 0; text-align: center; border-top: 1px solid var(--rz-line);
@@ -229,7 +299,7 @@ body:has(.rz) { background: #111A14; }
 .rz-cta-in > p { max-width: 520px; font-size: 1.0625rem; }
 .rz-cta-btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
 .rz-btn {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 26px; border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; padding: 0 26px; border-radius: 999px;
   border: 1px solid var(--rz-line); font-size: 0.9375rem; font-weight: 600; color: var(--rz-cream);
   transition: border-color var(--transition-fast), transform var(--transition-fast), background var(--transition-fast);
 }
@@ -240,10 +310,6 @@ body:has(.rz) { background: #111A14; }
 
 /* ─── Größere Bildschirme ─── */
 @media (min-width: 640px) {
-  .rz-facts { grid-template-columns: repeat(4, 1fr); }
-  .rz-facts li, .rz-facts li:nth-child(odd), .rz-facts li:nth-child(even) { padding: 14px 16px; border-right: 1px solid var(--rz-line); }
-  .rz-facts li:first-child { padding-left: 0; }
-  .rz-facts li:last-child { border-right: 0; }
   .rz-step, .rz-ingr { padding: 30px 30px; }
   .rz-sauce-alts { grid-template-columns: 1fr 1fr; }
 }
@@ -269,7 +335,7 @@ body:has(.rz) { background: #111A14; }
 
 /* ─── Drucken: nur das Rezept ─── */
 @media print {
-  .site-header, .site-footer, .grain-overlay, .rz-flow, .rz-cta, .rz-back, .rz-hint, .rz-hero-img { display: none !important; }
+  .site-header, .site-footer, .grain-overlay, .rz-flow, .rz-cta, .rz-back, .rz-hint, .rz-hero-img, .rz-more, .rz-seg, .rz-seal { display: none !important; }
   body:has(.rz), .rz, .rz-hero, .rz-sec, .rz-sec--alt { background: #fff !important; }
   .rz, .rz * { color: #16211b !important; border-color: #ccc !important; box-shadow: none !important; }
   .rz-hero { padding: 0 0 12px; }
