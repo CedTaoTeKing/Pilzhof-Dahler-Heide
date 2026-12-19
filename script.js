@@ -28,10 +28,12 @@
 
 
   // ─── STICKY HEADER ───
-  const header = document.getElementById('site-header');
+  // Startseite: schwebende Glas-Navigation (.sg-nav) statt #site-header
+  const header = document.getElementById('site-header') || document.querySelector('.sg-nav');
   let lastScrollY = 0;
 
   function handleScroll() {
+    if (!header) return;
     const currentScrollY = window.scrollY;
 
     if (currentScrollY > 80) {
@@ -90,7 +92,7 @@
       const target = document.querySelector(targetId);
       if (target) {
         e.preventDefault();
-        const headerHeight = header.offsetHeight;
+        const headerHeight = header ? header.offsetHeight : 0;
         const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
 
         window.scrollTo({

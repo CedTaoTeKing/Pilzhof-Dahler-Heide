@@ -118,6 +118,13 @@
   <link rel="stylesheet" href="signaturpilze.css" />
   <link rel="stylesheet" href="wochenmarkt.css" />
   <link rel="stylesheet" href="pilze-ab-hof.css" />
+
+  <!-- Startseite „Glas“ (Hero): Schriften lokal, Hofbild als LCP vorgeladen -->
+  <link rel="preload" href="fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="fonts/hanken-grotesk-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/hof-herbst-1440.webp" imagesrcset="img/hof-herbst-960.webp 960w, img/hof-herbst-1440.webp 1440w, img/hof-herbst-2560.webp 2560w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="stylesheet" href="startseite-glas.css" />
+  <script src="startseite-glas.js" defer></script>
 </head>
 
 <body>
@@ -125,64 +132,83 @@
   <div class="grain-overlay" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════ -->
-  <!-- NAVIGATION -->
+  <!-- NAVIGATION „Glas“ – schwebt fest über allen Sektionen (startseite-glas.css/.js) -->
   <!-- ═══════════════════════════════════════════ -->
-  <header id="site-header" class="site-header">
-    <nav class="nav-container" aria-label="Hauptnavigation">
-      <a href="#hero" class="nav-logo" id="nav-logo">
-        <span class="logo-text">Pilzhof<span class="logo-accent"> Dahler Heide</span></span>
-      </a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#pf-philo" class="nav-link">Vision</a></li>
-        <li><a href="#pilz-essenz" class="nav-link">Pilze</a></li>
-        <li><a href="#process" class="nav-link">Prozess</a></li>
-        <li><a href="#termine" class="nav-link">Termine</a></li>
-        <li><a href="#rezepte" class="nav-link">Rezepte</a></li>
-        <li><a href="#film" class="nav-link">Film</a></li>
-        <li><a href="#myzel-wege" class="nav-link">Partnerschaft</a></li>
-        <li><a href="#contact" class="nav-link nav-link--cta">Kontakt</a></li>
-      </ul>
-      <button class="nav-toggle" id="nav-toggle" aria-label="Menü öffnen" aria-expanded="false">
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-        <span class="hamburger-line"></span>
-      </button>
+  <header class="sg-nav sg-glass">
+    <a class="sg-brand" href="#hp" aria-label="Pilzhof Dahler Heide – Start"><span class="sg-wm sg-serif">Pilzhof<em>Dahler Heide</em></span></a>
+    <nav class="sg-links" aria-label="Hauptnavigation">
+      <span class="sg-ind" aria-hidden="true"></span>
+      <a href="#pf-philo">Vision</a>
+      <a href="#pilz-essenz">Pilze</a>
+      <a href="#process">Prozess</a>
+      <a href="#termine">Termine</a>
+      <a href="#rezepte">Rezepte</a>
+      <a href="#myzel-wege">Partnerschaft</a>
     </nav>
+    <a class="sg-cta-s" href="#kontakt">Kontakt<span class="sg-arr" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    <button class="sg-menu-btn sg-glass" type="button" aria-expanded="false" aria-controls="menu"><span>Menü</span><i class="sg-bars" aria-hidden="true"></i></button>
   </header>
+
+  <!-- Menü (unter 1180 px statt der Links) -->
+  <div class="sg-menu" id="menu" aria-hidden="true" inert>
+    <nav class="sg-menu-links" aria-label="Menü">
+      <a href="#pf-philo" style="--i:0">Vision</a>
+      <a href="#pilz-essenz" style="--i:1">Pilze</a>
+      <a href="#process" style="--i:2">Prozess</a>
+      <a href="#termine" style="--i:3">Termine</a>
+      <a href="#rezepte" style="--i:4">Rezepte</a>
+      <a href="#myzel-wege" style="--i:5">Partnerschaft</a>
+      <a href="#kontakt" style="--i:6">Kontakt</a>
+    </nav>
+    <aside class="sg-menu-aside">
+      <p class="sg-ma-k">Wochenmarkt</p>
+      <p>Domplatz Paderborn<br>Marktplatz Detmold<br>Samstag 7–13 Uhr</p>
+      <p class="sg-ma-k">Hof</p>
+      <p>Pilzhof Dahler Heide<br>Dahl bei Paderborn</p>
+    </aside>
+  </div>
 
   <main>
     <!-- ═══════════════════════════════════════════ -->
-    <!-- SECTION 1 – HERO -->
+    <!-- SECTION 1 – HERO „Glas“ (Styles: startseite-glas.css · Logik: startseite-glas.js) -->
+    <!-- Varianten über Klassen an .sg-hp: sg-mid (Text unten zentriert), sg-klar (klareres Glas) -->
     <!-- ═══════════════════════════════════════════ -->
-    <section id="hero" class="hero-section">
-      <div class="hero-bg">
-        <img src="image-17.pg.webp" alt="Pilzhof Dahler Heide Hero Bild" class="hero-bg-img" loading="eager" />
-        <div class="hero-mist"></div>
-        <div class="hero-overlay"></div>
+    <section class="sg-hp" id="hp" aria-label="Pilzhof Dahler Heide">
+    <!-- Bild: randlos, leichte Parallaxe über --px/--py (JS) -->
+    <div class="sg-bg" aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="img/hof-herbst-960.webp 960w, img/hof-herbst-1440.webp 1440w, img/hof-herbst-2560.webp 2560w" sizes="100vw">
+        <img src="img/hof-herbst-2560.jpg" srcset="img/hof-herbst-1440.jpg 1440w, img/hof-herbst-2560.jpg 2560w" sizes="100vw" alt="" width="2560" height="1425" fetchpriority="high" decoding="async">
+      </picture>
+    </div>
+    <div class="sg-tone" aria-hidden="true"></div>
+    <div class="sg-scrim" aria-hidden="true"></div>
+    <div class="sg-grain" aria-hidden="true"></div>
+
+    <!-- Text: frei auf dunklem Lichtfall, unten links -->
+    <div class="sg-copy">
+      <div class="sg-lead">
+        <h1 class="sg-title sg-serif"><span class="sg-l"><span>Pilzhof</span></span><span class="sg-l"><span><em>Dahler Heide</em></span></span></h1>
+        <p class="sg-kicker"><span>Edelpilze aus <b>Dahl bei Paderborn</b></span></p>
       </div>
-      <div class="hero-content">
-        <div class="hero-tagline-bar fade-up" style="--delay: 0.2s">
-          <span class="tagline-pill">100% Vegan</span>
-          <span class="tagline-divider">|</span>
-          <span class="tagline-pill">Regional</span>
-          <span class="tagline-divider">|</span>
-          <span class="tagline-pill">Regenerativ</span>
-          <span class="tagline-divider">|</span>
-          <span class="tagline-pill">Transparente Prozesse</span>
+      <div class="sg-side">
+        <div class="sg-ctas">
+          <a class="sg-btn-main" href="#signaturpilze">Entdecke unsere Pilze<span class="sg-arr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+          <a class="sg-btn-glass sg-glass" href="#rezepte">Zu den Rezepten</a>
         </div>
-        <h1 class="hero-headline fade-up" style="--delay: 0.4s">Pilzhof Dahler Heide</h1>
-        <p class="hero-sub fade-up" style="--delay: 0.6s">
-          Mehr als Bio. Eine Vision aus Myzel, Nachhaltigkeit und Geschmack.
-        </p>
-        <div class="hero-cta-group fade-up" style="--delay: 0.8s">
-          <a href="#signaturpilze" class="btn btn-primary" id="cta-discover">Entdecke unsere Pilze</a>
-          <a href="#rezepte" class="btn btn-secondary" id="cta-recipes">Zu den Rezepten</a>
-        </div>
       </div>
-      <div class="hero-scroll-indicator fade-up" style="--delay: 1.2s">
-        <div class="scroll-line"></div>
-        <span class="scroll-text">Scroll</span>
-      </div>
+    </div>
+
+    <!-- Fußzeile des Bildes: Haarlinie, Markttag live, Werte, Scroll -->
+    <div class="sg-foot">
+      <a class="sg-live" href="#termine"><span class="sg-ld" aria-hidden="true"></span><span class="sg-tx"><b data-live>Samstag 7–13 Uhr</b><span class="sg-mk"> · Wochenmarkt Paderborn &amp; Detmold</span></span></a>
+      <ul class="sg-vals" aria-label="Wofür wir stehen">
+        <li>Regional</li>
+        <li>Regenerativ</li>
+        <li>Transparente Prozesse</li>
+      </ul>
+      <a class="sg-scroll" href="#pf-philo">Scroll<i aria-hidden="true"></i></a>
+    </div>
     </section>
 
     <!-- ═══════════════════════════════════════════ -->

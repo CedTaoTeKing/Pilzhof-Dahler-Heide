@@ -1,0 +1,222 @@
+/* ═══════════════════════════════════════════════════════════════
+   STARTSEITE „GLAS“ – Hero + schwebende Glas-Navigation (index.html)
+   Quelle: Design-Übergabe „startseite-glas.zip“ (README dort). Für den Einbau:
+   alle Klassen mit Präfix sg- (keine Kollision mit .wm = Wochenmarkt, .nav, .menu …),
+   Farben nur im Hero (kein globales --gold), Schriften lokal als „SG Cormorant“/„SG Hanken“.
+   ═══════════════════════════════════════════════════════════════ */
+/* =========================================================
+   Pilzhof Dahler Heide · Startseite „Glas“ (Hero)
+   Logik: Das Bild ist die Bühne. Glas nur oben (Navigation)
+   und für den Zweitknopf. Alles Gesagte steht frei unten links
+   auf einem dunklen Lichtfall. Unten schließt eine Haarlinie
+   das Bild ab. Gold nur für die eine Handlung.
+   Raster: 32 px Rand für Glas, 48 px für Text, 8er-Abstände.
+   ========================================================= */
+
+/* ---------- Schriften (lokal, SIL OFL 1.1) ---------- */
+@font-face{font-family:"SG Cormorant";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"SG Cormorant";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"SG Cormorant";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"SG Cormorant";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"SG Cormorant";font-style:italic;font-weight:500;font-display:swap;src:url(fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2")}
+@font-face{font-family:"SG Hanken";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"SG Hanken";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"SG Hanken";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2")}
+
+/* ---------- Farben & Maße ---------- */
+.sg-hp,.sg-nav,.sg-menu{
+  --waldgruen:#16211b;   /* Grund */
+  --nacht:#0a100d;       /* Abdunklung */
+  --elfenbein:#f2ede2;   /* Text */
+  --elfenbein-2:#d8d2c4; /* Nebentext */
+  --gold:#d4b56a;        /* Akzent */
+  --gold-hell:#f1d995;   /* Akzent auf Dunkel */
+  --gold-a:#ecd28c;      /* Knopf oben */
+  --gold-b:#c9a24b;      /* Knopf unten */
+  --rand-glas:32px;
+  --rand-text:48px;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+
+.sg-hp{--px:0;--py:0;--gb:26px;--gt:.26;position:relative;height:100vh;height:100svh;min-height:720px;overflow:hidden;isolation:isolate;background:var(--waldgruen);color:var(--elfenbein);
+  font-family:"SG Hanken",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.sg-hp.sg-klar{--gb:12px;--gt:.1}
+.sg-hp *,.sg-nav *,.sg-menu *{box-sizing:border-box}
+.sg-hp a,.sg-nav a,.sg-menu a{color:inherit;text-decoration:none}
+.sg-hp :focus-visible,.sg-nav :focus-visible,.sg-menu :focus-visible{outline:2px solid #e4c77f;outline-offset:3px;border-radius:12px}
+.sg-serif{font-family:"SG Cormorant","Iowan Old Style",Georgia,serif}
+
+/* ---------- Einbau in die Seite ----------
+   Navigation + Menü liegen außerhalb des Hero (position: fixed) und schweben über allen Sektionen.
+   Unterhalb des Hero wird das Glas dunkler (.sg-solid, gesetzt per JS), damit es auch über hellen
+   Sektionen lesbar bleibt. Zeilenhöhe/Schrift unabhängig von styles.css (body: line-height 1.7). */
+.sg-hp,.sg-nav,.sg-menu{--gb:26px;--gt:.26;font-family:"SG Hanken",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:normal;-webkit-font-smoothing:antialiased}
+.sg-nav,.sg-menu{color:var(--elfenbein)}
+.sg-nav::after{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:rgba(14,22,17,.66);opacity:0;transition:opacity .45s var(--ease)}
+.sg-nav.sg-solid::after{opacity:1}
+.sg-hp :target,.sg-copy h1{scroll-margin-top:0}
+
+/* ---------- Bild ---------- */
+.sg-bg{position:absolute;inset:-24px;z-index:-3;transform:translate3d(calc(var(--px) * -12px),calc(var(--py) * -8px),0);transition:transform 1.4s var(--ease)}
+.sg-bg picture,.sg-bg img{display:block;width:100%;height:100%}
+.sg-bg img{object-fit:cover;object-position:50% 46%;animation:sg-settle 3.4s var(--ease) both}
+@keyframes sg-settle{from{transform:scale(1.12);filter:brightness(.62) saturate(.85)}to{transform:scale(1.02);filter:none}}
+.sg-tone{position:absolute;inset:0;z-index:-2;pointer-events:none;background:
+  linear-gradient(180deg,rgba(10,15,12,.52) 0%,rgba(10,15,12,.16) 14%,rgba(10,15,12,0) 26%),
+  linear-gradient(0deg,rgba(10,16,13,.96) 0%,rgba(10,16,13,.82) 16%,rgba(10,16,13,.46) 33%,rgba(10,16,13,.12) 45%,rgba(10,16,13,0) 54%),
+  radial-gradient(120% 85% at 50% 38%,rgba(0,0,0,0) 56%,rgba(8,12,10,.34) 100%)}
+.sg-scrim{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(62% 58% at 0% 100%,rgba(8,13,10,.62) 0%,rgba(8,13,10,.34) 46%,rgba(8,13,10,0) 76%)}
+.sg-grain{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url(img/grain.png);opacity:.05;mix-blend-mode:overlay}
+
+/* ---------- Glas ---------- */
+.sg-glass{position:relative;background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035)),rgba(16,25,20,var(--gt));
+  -webkit-backdrop-filter:blur(var(--gb)) saturate(1.6);backdrop-filter:blur(var(--gb)) saturate(1.6);
+  border:1px solid rgba(255,255,255,.16);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.18),0 24px 60px -28px rgba(4,8,6,.72)}
+.sg-glass::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(60% 140% at 16% 0%,rgba(255,255,255,.14),rgba(255,255,255,0) 62%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  .sg-glass{background:rgba(16,25,20,.78)}
+}
+
+/* ---------- Navigation ---------- */
+.sg-nav{position:fixed;z-index:1000;top:20px;left:var(--rand-glas);right:var(--rand-glas);display:flex;align-items:center;gap:16px;height:68px;padding:0 10px 0 24px;border-radius:22px;
+  animation:sg-drop 1s .25s var(--ease) both}
+.sg-brand{position:relative;display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.sg-wm{font-size:23px;font-weight:500;line-height:1;letter-spacing:.005em}
+.sg-wm em{margin-left:7px;font-style:italic;font-weight:400;color:#e6dcc2}
+.sg-links{position:relative;display:flex;align-items:center;gap:2px;margin:0 auto}
+.sg-links a{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;padding:0 15px;font-size:14px;font-weight:500;letter-spacing:.01em;color:rgba(242,237,226,.84);transition:color .25s}
+.sg-links a:hover,.sg-links a:focus-visible{color:#fff}
+.sg-ind{position:absolute;top:50%;left:0;width:0;height:40px;margin-top:-20px;border-radius:12px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);pointer-events:none;opacity:0;
+  transition:left .45s var(--ease),width .45s var(--ease),opacity .3s}
+.sg-cta-s{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 6px 0 18px;border-radius:15px;background:linear-gradient(180deg,var(--gold-a),var(--gold-b));
+  font-size:14px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,250,232,.75),0 12px 30px -14px rgba(212,181,106,.8);transition:transform .35s var(--ease)}
+.sg-nav .sg-cta-s{color:var(--waldgruen)}
+.sg-cta-s:hover{transform:translateY(-1px)}
+.sg-cta-s .sg-arr{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:11px;background:var(--waldgruen);color:var(--gold-hell)}
+.sg-menu-btn{display:none;align-items:center;gap:12px;min-height:48px;padding:0 16px 0 18px;border-radius:15px;font:500 14px/1 "SG Hanken",system-ui,sans-serif;color:var(--elfenbein);cursor:pointer}
+.sg-bars{position:relative;width:16px;height:8px}
+.sg-bars::before,.sg-bars::after{content:"";position:absolute;left:0;right:0;height:1.5px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease),top .45s var(--ease)}
+.sg-bars::before{top:0}.sg-bars::after{top:6.5px}
+.sg-nav.sg-open .sg-bars::before{top:3.25px;transform:rotate(45deg)}
+.sg-nav.sg-open .sg-bars::after{top:3.25px;transform:rotate(-45deg)}
+
+/* ---------- Menü (Tablet & Handy) ---------- */
+.sg-menu{position:fixed;z-index:999;inset:0;display:grid;grid-template-columns:1fr minmax(220px,320px);align-items:end;gap:40px;padding:120px var(--rand-glas) 40px;
+  background:rgba(12,18,15,.74);-webkit-backdrop-filter:blur(30px) saturate(1.4);backdrop-filter:blur(30px) saturate(1.4);
+  opacity:0;visibility:hidden;transition:opacity .45s cubic-bezier(.4,0,.2,1),visibility 0s .45s}
+.sg-menu.sg-open{opacity:1;visibility:visible;transition:opacity .45s cubic-bezier(.4,0,.2,1)}
+.sg-menu-links{display:flex;flex-direction:column;align-items:flex-start}
+.sg-menu-links a{font-family:"SG Cormorant",Georgia,serif;font-size:clamp(38px,5.6vw,72px);font-weight:500;line-height:1.08;opacity:0;transform:translateY(22px);
+  transition:opacity .45s cubic-bezier(.4,0,.2,1),transform .7s var(--ease),color .25s}
+.sg-menu.sg-open .sg-menu-links a{opacity:1;transform:none;transition-delay:calc(var(--i) * 45ms + 80ms),calc(var(--i) * 45ms + 80ms),0s}
+.sg-menu-links a:hover{color:var(--gold-hell);font-style:italic}
+.sg-copy,.sg-foot{transition:opacity .35s}
+.sg-hp.sg-menu-open .sg-copy,.sg-hp.sg-menu-open .sg-foot{opacity:0;visibility:hidden}
+.sg-menu-aside{display:grid;gap:4px;font-size:15px;line-height:1.6;color:var(--elfenbein-2)}
+.sg-menu-aside p{margin:0}
+.sg-ma-k{margin-top:20px !important;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#e4c77f}
+.sg-ma-k:first-child{margin-top:0 !important}
+
+/* ---------- Text: frei im Licht, unten links ---------- */
+.sg-copy{position:absolute;z-index:10;left:var(--rand-text);right:var(--rand-text);bottom:116px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px 64px}
+.sg-lead{min-width:0}
+.sg-title{margin:0;font-size:clamp(58px,6.9vw,104px);font-weight:500;line-height:.9;letter-spacing:-.02em;text-shadow:0 8px 40px rgba(8,12,10,.35)}
+.sg-title .sg-l{display:block;overflow:hidden;padding:.02em .1em .08em 0;margin-bottom:-.08em}
+.sg-title .sg-l > span{display:block;animation:sg-rise 1.3s .5s var(--ease) both}
+.sg-title .sg-l + .sg-l > span{animation-delay:.62s}
+.sg-title em{font-style:italic;font-weight:400;color:#f1e3bd}
+.sg-kicker{display:flex;align-items:center;gap:16px;margin:28px 0 0;font-size:13px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#faf6ec;
+  text-shadow:0 1px 2px rgba(6,10,8,.55),0 2px 18px rgba(6,10,8,.75);animation:sg-up .9s .85s var(--ease) both}
+.sg-kicker::before{content:"";flex:none;width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold-b),var(--gold-hell));box-shadow:0 0 12px rgba(241,217,149,.55)}
+.sg-kicker b{font-weight:600;color:var(--gold-hell)}
+.sg-side{display:flex;flex-direction:column;align-items:flex-start;width:min(420px,100%);animation:sg-up 1s .95s var(--ease) both}
+.sg-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.sg-btn-main{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:0 8px 0 24px;border-radius:16px;background:linear-gradient(180deg,var(--gold-a),var(--gold-b));
+  font-size:15px;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,250,232,.75),0 18px 40px -18px rgba(212,181,106,.85);transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.sg-hp .sg-btn-main{color:var(--waldgruen)}
+.sg-btn-main:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,250,232,.75),0 24px 48px -16px rgba(212,181,106,.95)}
+.sg-btn-main .sg-arr{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:11px;background:var(--waldgruen);color:var(--gold-hell);transition:transform .5s var(--ease)}
+.sg-btn-main:hover .sg-arr{transform:translateX(3px)}
+.sg-btn-glass{display:inline-flex;align-items:center;min-height:56px;padding:0 22px;border-radius:16px;font-size:15px;font-weight:500;transition:border-color .3s}
+.sg-btn-glass:hover{border-color:rgba(255,255,255,.32)}
+
+/* ---------- Fußzeile des Bildes: Haarlinie statt Glas ---------- */
+.sg-foot{position:absolute;z-index:10;left:var(--rand-text);right:var(--rand-text);bottom:24px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 32px;padding-top:14px;border-top:1px solid rgba(239,233,220,.22);
+  animation:sg-up 1s 1.2s var(--ease) both}
+.sg-live{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:14px;white-space:nowrap;color:var(--elfenbein)}
+.sg-live b{font-weight:600;color:var(--gold-hell)}
+.sg-live .sg-tx{padding-bottom:2px;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--ease)}
+.sg-live:hover .sg-tx{background-size:100% 1px}
+.sg-ld{position:relative;flex:none;width:8px;height:8px;border-radius:50%;background:#e4c77f}
+.sg-ld::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1px solid #e4c77f;animation:sg-ping 1.8s ease-out infinite}
+.sg-live.sg-open-now .sg-ld{background:#a9e0b2}
+.sg-live.sg-open-now .sg-ld::after{border-color:#a9e0b2}
+.sg-vals{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 0 auto;padding:0;list-style:none}
+.sg-vals li{display:flex;align-items:center;min-height:44px;font-size:11.5px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;white-space:nowrap;color:#ece6d9}
+.sg-vals li + li::before{content:"";flex:none;width:4px;height:4px;margin:0 18px;background:var(--gold);transform:rotate(45deg)}
+.sg-scroll{position:relative;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding-left:28px;border-left:1px solid rgba(239,233,220,.22);font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--elfenbein-2)}
+.sg-scroll i{position:relative;width:1px;height:28px;overflow:hidden;background:rgba(255,255,255,.2)}
+.sg-scroll i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--gold-hell);animation:sg-drip 2.2s cubic-bezier(.6,0,.4,1) infinite}
+
+@keyframes sg-drop{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+@keyframes sg-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes sg-rise{from{transform:translateY(108%)}to{transform:none}}
+@keyframes sg-ping{from{opacity:.9;transform:scale(.6)}to{opacity:0;transform:scale(1.8)}}
+@keyframes sg-drip{to{top:100%}}
+
+/* ---------- Variante .sg-mid: unten zentriert ---------- */
+@media (min-width:761px){
+  .sg-hp.sg-mid .sg-copy{flex-direction:column;align-items:center;justify-content:flex-end;gap:28px;text-align:center}
+  .sg-hp.sg-mid .sg-kicker{justify-content:center}
+  .sg-hp.sg-mid .sg-kicker::after{content:"";flex:none;width:48px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--gold-hell),var(--gold-b));box-shadow:0 0 12px rgba(241,217,149,.55)}
+  .sg-hp.sg-mid .sg-scrim{background:radial-gradient(70% 60% at 50% 100%,rgba(8,13,10,.6) 0%,rgba(8,13,10,.3) 48%,rgba(8,13,10,0) 78%)}
+  .sg-hp.sg-mid .sg-side{align-items:center;width:min(560px,100%)}
+  .sg-hp.sg-mid .sg-ctas{justify-content:center}
+}
+
+/* ---------- Kleinere Bildschirme ---------- */
+@media (max-width:1240px){.sg-scroll{display:none}}
+@media (max-width:1180px){
+  .sg-links{display:none}
+  .sg-cta-s{margin-left:auto}
+  .sg-menu-btn{display:inline-flex}
+}
+@media (max-width:1060px){.sg-live .sg-mk{display:none}}
+@media (max-width:960px){.sg-copy{bottom:150px}.sg-vals{margin-left:0}}
+@media (max-width:760px){
+  .sg-hp{min-height:560px}
+  .sg-nav{top:12px;left:12px;right:12px;height:60px;padding:0 6px 0 16px;border-radius:18px}
+  .sg-wm{font-size:19px}
+  .sg-wm em{margin-left:5px}
+  .sg-cta-s{display:none}
+  .sg-menu-btn{margin-left:auto}
+  /* Handy: Bild als breites Band in der Mitte – der ganze Hof bleibt sichtbar,
+     oben und unten läuft es weich ins Dunkle aus */
+  .sg-hp{background:#0d1410}
+  .sg-bg{inset:auto 0;top:calc(50% - min(46vw, 220px) - 24px);height:min(92vw, 440px);transform:none;
+    -webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 24%,#000 74%,rgba(0,0,0,0) 100%);
+    mask-image:linear-gradient(180deg,rgba(0,0,0,0) 0%,#000 24%,#000 74%,rgba(0,0,0,0) 100%)}
+  .sg-bg img{object-position:50% 50%}
+  .sg-tone{background:linear-gradient(0deg,rgba(13,20,16,.92) 0%,rgba(13,20,16,.5) 20%,rgba(13,20,16,0) 34%)}
+  .sg-scrim{display:none}
+  /* Name oben, Hof in der Mitte frei, Knöpfe unten im Daumenbereich */
+  .sg-copy{top:96px;left:20px;right:20px;bottom:132px;flex-direction:column;flex-wrap:nowrap;align-items:stretch;justify-content:space-between;gap:0}
+  .sg-kicker{margin-top:16px;font-size:11px;letter-spacing:.26em}
+  .sg-title{font-size:clamp(46px,13.4vw,64px)}
+  .sg-side{width:100%;align-items:stretch}
+  .sg-ctas{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .sg-btn-glass{justify-content:center}
+  .sg-foot{left:20px;right:20px;bottom:12px;gap:0;padding-top:8px}
+  .sg-vals li{min-height:28px;font-size:10px;letter-spacing:.16em}
+  .sg-vals li + li::before{margin:0 10px}
+  .sg-menu{grid-template-columns:1fr;align-content:end;gap:24px;padding:92px 20px 24px;overflow-y:auto;background:rgba(12,18,15,.86)}
+  .sg-menu-links a{font-size:clamp(30px,9vw,40px)}
+  .sg-menu-aside{font-size:14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sg-hp *,.sg-hp *::before,.sg-hp *::after,.sg-nav,.sg-nav *,.sg-nav::after,.sg-menu *{animation:none !important;transition:none !important}
+}
+
+/* Anker-Sprünge landen unter der schwebenden Navigation */
+main > section[id]{scroll-margin-top:96px}
