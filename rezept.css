@@ -343,3 +343,6 @@ body:has(.rz) { background: #111A14; }
   .rz-ingr { position: static; max-height: none; margin-bottom: 18px; }
   .rz-step, .rz-card, .rz-sauce-main { break-inside: avoid; }
 }
+
+/* Mehrere Handgriffe in einem Schritt (Keulen falten) */
+.rz-step-p + .rz-step-p { margin-top: 10px; }
