@@ -340,3 +340,7 @@
    von .map-cam, die sonst den Klick abfängt (Detmold). pointer-events lässt die 3D-Kette unberührt. */
 .wm.wm .map-cam{pointer-events:none}
 .wm.wm .plabel,.wm.wm .tilt{pointer-events:auto}
+
+/* Karte bis Bielefeld erweitert (viewBox 851 statt 741): Ortsnamen entsprechend größer */
+.wm.wm .town-l{font-size:16px}
+@media (max-width:720px){.wm.wm .town-l{font-size:24px}}

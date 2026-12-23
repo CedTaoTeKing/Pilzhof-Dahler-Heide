@@ -72,9 +72,10 @@
     window.matchMedia("(min-width: 1181px)").addEventListener("change", function (m) { if (m.matches) setMenu(false); });
   }
 
-  /* 5 · Markttag live (Zeitzone Europe/Berlin), Samstag 7–13 Uhr */
+  /* 5 · Markttag live (Zeitzone Europe/Berlin): Fr 7–13:30 Bielefeld, Sa 7–13 Paderborn & Detmold */
   var live = hp && hp.querySelector(".sg-live");
   var when = live && live.querySelector("[data-live]");
+  var place = live && live.querySelector("[data-live-place]");
   if (live && when && window.Intl) {
     var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
     var tick = function () {
@@ -82,10 +83,15 @@
       fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
       var dow = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[p.weekday];
       var min = (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10);
-      var text = "Samstag 7–13 Uhr", open = false;
-      if (dow === 5 && min >= 420 && min < 780) { text = "Jetzt geöffnet"; open = true; }
-      else if (dow === 5 && min < 420) text = "Heute ab 7 Uhr";
-      else if (dow === 4) text = "Morgen 7–13 Uhr";
+      var fr = " · Wochenmarkt Bielefeld", sa = " · Wochenmarkt Paderborn & Detmold";
+      var text = "Freitag & Samstag", at = " · Wochenmarkt Bielefeld, Paderborn & Detmold", open = false;
+      if (dow === 3) { text = "Morgen 7–13:30 Uhr"; at = fr; }
+      else if (dow === 4 && min < 420) { text = "Heute ab 7 Uhr"; at = fr; }
+      else if (dow === 4 && min < 810) { text = "Jetzt geöffnet"; at = fr; open = true; }
+      else if (dow === 4) { text = "Morgen 7–13 Uhr"; at = sa; }
+      else if (dow === 5 && min < 420) { text = "Heute ab 7 Uhr"; at = sa; }
+      else if (dow === 5 && min < 780) { text = "Jetzt geöffnet"; at = sa; open = true; }
+      if (place) place.textContent = at;
       when.textContent = text;
       live.classList.toggle("sg-open-now", open);
     };

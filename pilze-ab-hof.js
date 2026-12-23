@@ -20,7 +20,10 @@
     reply: 'Moin! Gerne – wir legen dir 1 kg frische Black Pearl zurück. Passt dir morgen Nachmittag?',
     followUp: 'Perfekt, bis morgen!',
     address: 'Dahler Heide 19, 33100 Paderborn',   // Google-Maps-Ziel (Hof-Adresse wie im Impressum)
-    market: { day: 5, startHour: 7, endHour: 13, places: 'Paderborn & Detmold' } // Live-Hinweis; day: 0 = Mo … 5 = Sa, 6 = So
+    markets: [ // Live-Hinweis; day: 0 = Mo … 5 = Sa, 6 = So
+      { day: 4, start: '7', end: '13:30', places: 'Bielefeld' },
+      { day: 5, start: '7', end: '13', places: 'Paderborn & Detmold' }
+    ]
   };
 
   var root = document.querySelector('[data-hf]');
@@ -139,19 +142,22 @@
 
   /* ---------- Live-Hinweis: nächster Markttag ---------- */
   var mkLink = $('[data-hf-market]'), mkText = $('[data-hf-market-text]');
-  var partFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', hour12: false });
+  var partFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
   var DOW = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
   var DAYS = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
   function updateMarket() {
     var parts = {};
     partFmt.formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
-    var dow = DOW[parts.weekday] || 0, h = (+parts.hour) % 24, m = CONFIG.market, open = false, text;
-    if (dow === m.day && h >= m.startHour && h < m.endHour) { open = true; text = 'Heute Markttag – bis ' + m.endHour + ' Uhr in ' + m.places; }
-    else if (dow === m.day && h < m.startHour) text = 'Heute Markttag: ab ' + m.startHour + ' Uhr in ' + m.places;
-    else {
-      var d = (m.day - dow + 7) % 7; if (d === 0) d = 7;
-      text = 'Nächster Markttag: ' + DAYS[m.day] + ' ' + m.startHour + '–' + m.endHour + ' Uhr · ' + (d === 1 ? 'morgen' : 'in ' + d + ' Tagen');
-    }
+    var min = function (t) { var x = t.split(':'); return x[0] * 60 + (+x[1] || 0); };
+    var dow = DOW[parts.weekday] || 0, now = (+parts.hour) % 24 * 60 + (+parts.minute), open = false, text, m, d = 9;
+    CONFIG.markets.forEach(function (k) {                    // nächster oder laufender Markttag
+      var n = (k.day - dow + 7) % 7;
+      if (n === 0 && now >= min(k.end)) n = 7;
+      if (n < d) { d = n; m = k; }
+    });
+    if (d === 0 && now >= min(m.start)) { open = true; text = 'Heute Markttag – bis ' + m.end + ' Uhr in ' + m.places; }
+    else if (d === 0) text = 'Heute Markttag: ab ' + m.start + ' Uhr in ' + m.places;
+    else text = 'Nächster Markttag: ' + DAYS[m.day] + ' ' + m.start + '–' + m.end + ' Uhr · ' + (d === 1 ? 'morgen' : 'in ' + d + ' Tagen');
     mkText.textContent = text;
     mkLink.classList.toggle('open', open);
   }

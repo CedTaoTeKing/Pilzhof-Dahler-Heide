@@ -31,13 +31,19 @@
         name: 'Paderborn',
         schedule: [{ day: 5, start: '07:00', end: '13:00' }],
         cam:  { x: 24,  y: -64, s: 1.10 },
-        camM: { x: 10,  y: -22, s: 1.14 }
+        camM: { x: 26,  y: -10, s: 0.98 }
       },
       dt: {
         name: 'Detmold',
         schedule: [{ day: 5, start: '07:00', end: '13:00' }],
         cam:  { x: -30, y: 96,  s: 1.08 },
         camM: { x: -14, y: 58,  s: 1.10 }
+      },
+      bi: {
+        name: 'Bielefeld',
+        schedule: [{ day: 4, start: '07:00', end: '13:30' }],
+        cam:  { x: 30,  y: 60,  s: 1.06 },
+        camM: { x: 64,  y: 62,  s: 1.10 }
       }
     },
     overview:  { x: 0, y: 0, s: 1 },          // nichts ausgewählt
@@ -45,8 +51,8 @@
     dimTo: 0.25,          // Deckkraft nicht ausgewählter Märkte
     damping: 0.32,        // Sekunden bis ~63 % des Weges (größer = träger)
     leaveDelay: 260,      // ms, bevor die Kamera nach dem Hover zur Übersicht zurückfährt
-    /* Projektion Koordinate → Karte (SVG viewBox 741 × 912) */
-    map: { lng0: 8.55, lat0: 52.0, kx: 1483, ky: 2400, w: 741, h: 912 }
+    /* Projektion Koordinate → Karte (SVG viewBox -110 -136 851 1048; x0/y0 = linke obere Ecke) */
+    map: { lng0: 8.55, lat0: 52.0, kx: 1483, ky: 2400, x0: -110, y0: -136, w: 851, h: 1048 }
   };
 
   var DAY = 86400, WEEK = 604800;
@@ -171,7 +177,7 @@
       $('[data-time-label]', card).textContent = nice(s.start) + ' – ' + nice(s.end);
       var a = toSec(s.start) / 3600, b = toSec(s.end) / 3600, ticks = [];
       for (var i = 0; i < 4; i++) ticks.push(Math.round(a + (b - a) * i / 3));
-      $('[data-tl-ticks]', card).innerHTML = ticks.map(function (h, i) { return '<span>' + h + (i === 3 ? ' Uhr' : '') + '</span>'; }).join('');
+      $('[data-tl-ticks]', card).innerHTML = ticks.map(function (h, i) { return '<span>' + (i === 3 ? nice(s.end).replace(':00', '') + ' Uhr' : h) + '</span>'; }).join('');
     });
   }
 
@@ -182,8 +188,8 @@
     var P = CONFIG.map;
     $$('.pin[data-lat]').forEach(function (pin) {
       var x = (parseFloat(pin.dataset.lng) - P.lng0) * P.kx, y = (P.lat0 - parseFloat(pin.dataset.lat)) * P.ky;
-      pin.style.left = (x / P.w * 100).toFixed(2) + '%';
-      pin.style.top = (y / P.h * 100).toFixed(2) + '%';
+      pin.style.left = ((x - P.x0) / P.w * 100).toFixed(2) + '%';
+      pin.style.top = ((y - P.y0) / P.h * 100).toFixed(2) + '%';
     });
   }
 

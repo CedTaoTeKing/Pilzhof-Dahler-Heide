@@ -276,3 +276,6 @@
 .pz .hint-dot{position:relative;flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#d4b56a;box-shadow:0 0 12px rgba(212,181,106,.6)}
 .pz .hint-dot::before{content:"";position:absolute;inset:-1px;border-radius:50%;border:1px solid rgba(212,181,106,.85);animation:pz-hotspot 2.4s cubic-bezier(.2,.7,.2,1) infinite}
 .pz .hero.pz-used .hint-dot::before{animation:none;opacity:0}
+
+/* Fünf Sorten in einer Reihe */
+@media (min-width:1180px){.pz .sort-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}.pz .scard .lift{padding:18px 14px 22px}.pz .scard h3{font-size:clamp(24px,1.95vw,28px)}}
