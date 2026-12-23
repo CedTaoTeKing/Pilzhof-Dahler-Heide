@@ -346,3 +346,13 @@ body:has(.rz) { background: #111A14; }
 
 /* Mehrere Handgriffe in einem Schritt (Keulen falten) */
 .rz-step-p + .rz-step-p { margin-top: 10px; }
+
+/* Aufklappbare Zutatengruppen (Sauce, Salat) – hält lange Zutatenlisten übersichtlich */
+.rz-fold { margin-top: 14px; border-top: 1px solid var(--rz-hair); }
+.rz-fold summary { display: flex; align-items: center; gap: 10px; min-height: 52px; cursor: pointer; list-style: none; }
+.rz-fold summary::-webkit-details-marker { display: none; }
+.rz-fold summary .rz-group { margin: 0; flex: 1; }
+.rz-fold summary small { font-size: 0.75rem; opacity: 0.65; white-space: nowrap; }
+.rz-fold summary::after { content: "+"; width: 1em; text-align: center; font-size: 1.25rem; color: var(--gold); }
+.rz-fold[open] summary::after { content: "–"; }
+.rz-fold summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }

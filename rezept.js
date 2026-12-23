@@ -52,6 +52,11 @@
     render();
   });
   render();
+
+  /* Beim Drucken alle Zutatengruppen aufklappen */
+  window.addEventListener('beforeprint', function () {
+    root.querySelectorAll('.rz-fold').forEach(function (d) { d.open = true; });
+  });
 })();
 
 (function () {
