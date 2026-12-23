@@ -149,10 +149,11 @@
     var parts = {};
     partFmt.formatToParts(new Date()).forEach(function (x) { parts[x.type] = x.value; });
     var min = function (t) { var x = t.split(':'); return x[0] * 60 + (+x[1] || 0); };
-    var dow = DOW[parts.weekday] || 0, now = (+parts.hour) % 24 * 60 + (+parts.minute), open = false, text, m, d = 9;
+    var dow = DOW[parts.weekday] || 0, now = (+parts.hour) % 24 * 60 + (+parts.minute), open = false, text, m, d = 99;
     CONFIG.markets.forEach(function (k) {                    // nächster oder laufender Markttag
       var n = (k.day - dow + 7) % 7;
       if (n === 0 && now >= min(k.end)) n = 7;
+      while (Markttage.closedIn(n)) n += 7;                  // Feiertag → nächste Woche
       if (n < d) { d = n; m = k; }
     });
     if (d === 0 && now >= min(m.start)) { open = true; text = 'Heute Markttag – bis ' + m.end + ' Uhr in ' + m.places; }

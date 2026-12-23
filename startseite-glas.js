@@ -78,19 +78,26 @@
   var place = live && live.querySelector("[data-live-place]");
   if (live && when && window.Intl) {
     var fmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false });
+    var dateFmt = new Intl.DateTimeFormat("de-DE", { timeZone: "UTC", weekday: "long", day: "numeric", month: "long" });
     var tick = function () {
       var p = {};
       fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
       var dow = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 }[p.weekday];
       var min = (parseInt(p.hour, 10) % 24) * 60 + parseInt(p.minute, 10);
-      var fr = " · Wochenmarkt Bielefeld", sa = " · Wochenmarkt Paderborn & Detmold";
-      var text = "Freitag & Samstag", at = " · Wochenmarkt Bielefeld, Paderborn & Detmold", open = false;
-      if (dow === 3) { text = "Morgen 7–13:30 Uhr"; at = fr; }
-      else if (dow === 4 && min < 420) { text = "Heute ab 7 Uhr"; at = fr; }
-      else if (dow === 4 && min < 810) { text = "Jetzt geöffnet"; at = fr; open = true; }
-      else if (dow === 4) { text = "Morgen 7–13 Uhr"; at = sa; }
-      else if (dow === 5 && min < 420) { text = "Heute ab 7 Uhr"; at = sa; }
-      else if (dow === 5 && min < 780) { text = "Jetzt geöffnet"; at = sa; open = true; }
+      var M = window.Markttage;
+      var days = [{ day: 4, end: 810, t: "7–13:30 Uhr", at: "Bielefeld" }, { day: 5, end: 780, t: "7–13 Uhr", at: "Paderborn & Detmold" }];
+      var next = null, skipped = false, text, open = false;
+      days.forEach(function (m) {                 // nächster Markttag, Feiertage überspringen
+        var d = (m.day - dow + 7) % 7;
+        if (d === 0 && min >= m.end) d = 7;
+        while (M.closedIn(d)) { d += 7; skipped = true; }
+        if (!next || d < next.d) next = { d: d, m: m };
+      });
+      var at = " · Wochenmarkt " + next.m.at;
+      if (next.d === 0) { open = min >= 420; text = open ? "Jetzt geöffnet" : "Heute ab 7 Uhr"; }
+      else if (next.d === 1) text = "Morgen " + next.m.t;
+      else if (skipped) text = dateFmt.format(M.dateIn(next.d));
+      else { text = "Freitag & Samstag"; at = " · Wochenmarkt Bielefeld, Paderborn & Detmold"; }
       if (place) place.textContent = at;
       when.textContent = text;
       live.classList.toggle("sg-open-now", open);

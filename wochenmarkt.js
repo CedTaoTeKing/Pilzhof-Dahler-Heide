@@ -77,6 +77,7 @@
      ================================================================= */
   var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: CONFIG.timeZone, weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
   var dateFmt = new Intl.DateTimeFormat('de-DE', { timeZone: CONFIG.timeZone, weekday: 'long', day: 'numeric', month: 'long' });
+  var shortDate = new Intl.DateTimeFormat('de-DE', { timeZone: 'UTC', weekday: 'short', day: 'numeric', month: 'numeric' });
   var DOWS = { Mon: 0, Tue: 1, Wed: 2, Thu: 3, Fri: 4, Sat: 5, Sun: 6 };
 
   /* Sekunden seit Montag 0:00 in Berlin */
@@ -92,8 +93,9 @@
     var best = null;
     m.schedule.forEach(function (s) {
       var a = s.day * DAY + toSec(s.start), b = s.day * DAY + toSec(s.end);
-      if (t >= a && t < b) { best = { open: true, rem: b - t, slot: s, a: a, b: b }; return; }
+      if (t >= a && t < b && !Markttage.closedIn(0)) { best = { open: true, rem: b - t, slot: s, a: a, b: b }; return; }
       var until = ((a - t) % WEEK + WEEK) % WEEK;
+      for (var n = 0; n < 8 && Markttage.closedIn(Math.floor((until + t % DAY) / DAY)); n++) until += WEEK; // Feiertag → nächste Woche
       if (!best || (!best.open && until < best.rem)) best = { open: false, rem: until, slot: s, a: a, b: b };
     });
     return best;
@@ -145,7 +147,7 @@
       if (st.open) short = 'Geöffnet · noch ' + Math.floor(st.rem / 3600) + ':' + pad(Math.floor((st.rem % 3600) / 60)) + ' h';
       else {
         var days = Math.floor((st.rem + (t % DAY)) / DAY);
-        short = (days === 0 ? 'Heute' : days === 1 ? 'Morgen' : DAY_SHORT[st.slot.day]) + ' ab ' + nice(st.slot.start);
+        short = (days === 0 ? 'Heute' : days === 1 ? 'Morgen' : days > 6 ? shortDate.format(Markttage.dateIn(days)) : DAY_SHORT[st.slot.day]) + ' ab ' + nice(st.slot.start);
       }
       card.classList.toggle('is-open', st.open);
       $('[data-status-pill]', card).classList.toggle('is-open', st.open);
