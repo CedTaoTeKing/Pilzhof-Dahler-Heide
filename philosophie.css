@@ -52,12 +52,12 @@
 
 /* Die Sonne liegt genau auf der Nahtstelle von Hero und Philosophie: Sie steht in beiden Sektionen an
    derselben Stelle, jede zeigt ihre Hälfte. Beide Hälften drehen synchron (js setzt den gleichen Startpunkt). */
-.ph-sonne{--gr:1120px;--sch:1500px;--gill:rgba(228,199,127,.3);position:absolute;right:190px;width:0;height:0;pointer-events:none}
+.ph-sonne{--gr:640px;--sch:1100px;--gill:rgba(228,199,127,.15);position:absolute;right:190px;width:0;height:0;pointer-events:none}
 .ph-bg .ph-sonne{top:1px}
 .sg-hp > .ph-sonne{bottom:0;z-index:-1}
 .ph-schein,.ph-gills{position:absolute;border-radius:50%}
 .ph-schein{left:calc(var(--sch) / -2);top:calc(var(--sch) / -2);width:var(--sch);height:var(--sch);
-  background:radial-gradient(closest-side,rgba(241,217,149,.34),rgba(228,199,127,.2) 24%,rgba(228,199,127,.08) 58%,rgba(228,199,127,0))}
+  background:radial-gradient(closest-side,rgba(241,217,149,.15),rgba(228,199,127,.09) 26%,rgba(228,199,127,.035) 60%,rgba(228,199,127,0))}
 .ph-gills{left:calc(var(--gr) / -2);top:calc(var(--gr) / -2);width:var(--gr);height:var(--gr);animation:ph-spin 180s linear infinite}
 .ph-gills::before,.ph-gills::after{content:"";position:absolute;inset:0;border-radius:50%}
 .ph-gills::before{background:repeating-conic-gradient(var(--gill) 0deg .4deg,rgba(0,0,0,0) .4deg 5deg);
@@ -134,7 +134,7 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
 /* ---------- Handy: ruhige Glas-Liste ---------- */
 @media (max-width:640px){
   .ph-sec{padding:76px 20px 72px;background:radial-gradient(700px 480px at 20% 55%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg)}
-  .ph-sonne{--gr:660px;--sch:860px;--gill:rgba(228,199,127,.24);right:44px}
+  .ph-sonne{--gr:380px;--sch:640px;--gill:rgba(228,199,127,.13);right:36px}
   .ph-wrap{max-width:480px}
   .ph-a2{left:-320px;top:34%;width:640px;height:640px}
   .ph-a3{right:-240px;bottom:-280px;width:600px;height:600px}
