@@ -50,11 +50,11 @@
 @keyframes ph-dr2{50%{transform:translate(100px,-60px) scale(1.12)}}
 @keyframes ph-dr3{50%{transform:translate(-70px,-80px) scale(.94)}}
 
-/* Die Sonne liegt genau auf der Nahtstelle von Hero und Philosophie: Sie steht in beiden Sektionen an
-   derselben Stelle, jede zeigt ihre Hälfte. Beide Hälften drehen synchron (js setzt den gleichen Startpunkt). */
-.ph-sonne{--gr:640px;--sch:1100px;--gill:rgba(228,199,127,.15);position:absolute;right:190px;width:0;height:0;pointer-events:none}
-.ph-bg .ph-sonne{top:1px}
-.sg-hp > .ph-sonne{bottom:0;z-index:-1}
+/* Die Sonne füllt den freien Bereich rechts neben der Überschrift (--y = Mittelpunkt unter der Kante zum Hero).
+   Sie steht auch im Hero an derselben Stelle, dort schimmert nur ihr oberster Rand herein. Beide drehen synchron (js setzt den gleichen Startpunkt). */
+.ph-sonne{--y:318px;--gr:680px;--sch:1000px;--gill:rgba(228,199,127,.18);position:absolute;right:calc(max(48px,(100% - 1344px) / 2) + 224px);width:0;height:0;pointer-events:none}
+.ph-bg .ph-sonne{top:calc(var(--y) + 1px)}
+.sg-hp > .ph-sonne{bottom:calc(var(--y) * -1);z-index:-1}
 .ph-schein,.ph-gills{position:absolute;border-radius:50%}
 .ph-schein{left:calc(var(--sch) / -2);top:calc(var(--sch) / -2);width:var(--sch);height:var(--sch);
   background:radial-gradient(closest-side,rgba(241,217,149,.15),rgba(228,199,127,.09) 26%,rgba(228,199,127,.035) 60%,rgba(228,199,127,0))}
@@ -129,12 +129,12 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
 .ph-panel{margin-top:14px}
 .ph-panel p{margin:0;font-size:17.5px;line-height:1.65;color:var(--txt)}
 
-@media (max-width:1279px){ .ph-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .ph-tt{min-height:2.3em} }
+@media (max-width:1279px){ .ph-sonne{--y:250px;--gr:540px;--sch:820px;right:200px} .ph-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px} .ph-tt{min-height:2.3em} }
 
 /* ---------- Handy: ruhige Glas-Liste ---------- */
 @media (max-width:640px){
   .ph-sec{padding:76px 20px 72px;background:radial-gradient(700px 480px at 20% 55%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg)}
-  .ph-sonne{--gr:380px;--sch:640px;--gill:rgba(228,199,127,.13);right:36px}
+  .ph-sonne{--y:250px;--gr:440px;--sch:640px;--gill:rgba(228,199,127,.15);right:30px}
   .ph-wrap{max-width:480px}
   .ph-a2{left:-320px;top:34%;width:640px;height:640px}
   .ph-a3{right:-240px;bottom:-280px;width:600px;height:600px}
