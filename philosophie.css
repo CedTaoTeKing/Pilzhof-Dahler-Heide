@@ -7,13 +7,13 @@
                            Faden wächst am offenen Punkt und öffnet nach
                            10 s von selbst den nächsten (js/philosophie.js)
    Alle Klassen beginnen mit „ph-“, damit nichts mit der übrigen Seite
-   kollidiert. Helle Variante: <section class="ph ph--hell">.
+   kollidiert. Helle Variante: <section class="ph-sec ph--hell">.
    ===================================================================== */
 
 /* Schriften: „SG Cormorant“ / „SG Hanken“, lokal eingebunden in startseite-glas.css */
 
 /* ---------- Farben & Grundlage ---------- */
-.ph{
+.ph-sec{
   --bg:#0b120e;--bg-hi:#18261e;--ink:#efe9dc;--ink2:rgba(239,233,220,.82);--txt:rgba(239,233,220,.88);
   --gold:#e4c77f;--gold2:#c9a24b;--gold3:#f1d995;--node:#141e18;
   --cd-a:rgba(44,60,50,.84);--cd-b:rgba(30,43,35,.8);--cd-bd:rgba(255,255,255,.15);--cd-hi:rgba(255,255,255,.14);
@@ -36,8 +36,8 @@
   --au1:rgba(212,181,106,.42);--au2:rgba(140,178,140,.42);--au3:rgba(120,170,160,.3);
   --gill:rgba(160,124,48,.26);--grain-o:.3
 }
-.ph *,.ph *::before,.ph *::after{box-sizing:border-box}
-.ph :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
+.ph-sec *,.ph-sec *::before,.ph-sec *::after{box-sizing:border-box}
+.ph-sec :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:10px}
 .ph-serif{font-family:"SG Cormorant","Iowan Old Style",Georgia,serif}
 .ph-wrap{position:relative;z-index:1;max-width:1344px;margin:0 auto}
 
@@ -126,13 +126,13 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
 
 /* ---------- Handy: ruhige Glas-Liste ---------- */
 @media (max-width:640px){
-  .ph{padding:76px 20px 72px;background:radial-gradient(700px 520px at 20% -6%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg)}
+  .ph-sec{padding:76px 20px 72px;background:radial-gradient(700px 520px at 20% -6%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg)}
   .ph-wrap{max-width:480px}
   .ph-a1{right:-260px;top:-240px;width:620px;height:620px}
   .ph-a2{left:-320px;top:34%;width:640px;height:640px}
   .ph-a3{right:-240px;bottom:-280px;width:600px;height:600px}
   .ph-gills{right:-230px;top:-290px;width:520px;height:520px}
-  .ph{--gill:rgba(228,199,127,.2)}
+  .ph-sec{--gill:rgba(228,199,127,.2)}
   .ph--hell{--gill:rgba(160,124,48,.2)}
   .ph-orb{left:70%;top:66%;width:440px;height:440px;margin:-220px 0 0 -220px}
 
@@ -162,24 +162,24 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
   .ph-panel p{padding:0 18px 24px 72px;font-size:17px}
 
   /* Akkordeon (erst aktiv, wenn das Skript läuft – ohne Skript bleibt alles offen) */
-  .ph.is-acc .ph-row{cursor:pointer}
-  .ph.is-acc .ph-pm{display:block;position:relative;flex:none;width:28px;height:28px;margin-top:7px;border-radius:50%;border:1px solid var(--cd-bd);transition:border-color .4s,background-color .4s}
-  .ph.is-acc .ph-pm::before,.ph.is-acc .ph-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;margin:-.75px 0 0 -5px;border-radius:2px;background:var(--ink2);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
-  .ph.is-acc .ph-pm::after{transform:rotate(90deg)}
-  .ph.is-acc .ph-item.is-open .ph-pm{border-color:var(--gold2);background-color:rgba(228,199,127,.1)}
-  .ph.is-acc .ph-item.is-open .ph-pm::before{background:var(--gold)}
-  .ph.is-acc .ph-item.is-open .ph-pm::after{transform:rotate(0deg);opacity:0}
-  .ph.is-acc .ph-item.is-open .ph-ic{border-color:var(--gold2);box-shadow:0 0 0 5px rgba(228,199,127,.08),0 0 22px 2px rgba(228,199,127,.28)}
-  .ph.is-acc .ph-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
-  .ph.is-acc .ph-item.is-open .ph-panel{grid-template-rows:1fr}
-  .ph.is-acc .ph-panel > div{overflow:hidden}
-  .ph.is-acc .ph-panel p{opacity:0;transition:opacity .3s}
-  .ph.is-acc .ph-item.is-open .ph-panel p{opacity:1;transition:opacity .45s .12s}
+  .ph-sec.is-acc .ph-row{cursor:pointer}
+  .ph-sec.is-acc .ph-pm{display:block;position:relative;flex:none;width:28px;height:28px;margin-top:7px;border-radius:50%;border:1px solid var(--cd-bd);transition:border-color .4s,background-color .4s}
+  .ph-sec.is-acc .ph-pm::before,.ph-sec.is-acc .ph-pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;margin:-.75px 0 0 -5px;border-radius:2px;background:var(--ink2);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+  .ph-sec.is-acc .ph-pm::after{transform:rotate(90deg)}
+  .ph-sec.is-acc .ph-item.is-open .ph-pm{border-color:var(--gold2);background-color:rgba(228,199,127,.1)}
+  .ph-sec.is-acc .ph-item.is-open .ph-pm::before{background:var(--gold)}
+  .ph-sec.is-acc .ph-item.is-open .ph-pm::after{transform:rotate(0deg);opacity:0}
+  .ph-sec.is-acc .ph-item.is-open .ph-ic{border-color:var(--gold2);box-shadow:0 0 0 5px rgba(228,199,127,.08),0 0 22px 2px rgba(228,199,127,.28)}
+  .ph-sec.is-acc .ph-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+  .ph-sec.is-acc .ph-item.is-open .ph-panel{grid-template-rows:1fr}
+  .ph-sec.is-acc .ph-panel > div{overflow:hidden}
+  .ph-sec.is-acc .ph-panel p{opacity:0;transition:opacity .3s}
+  .ph-sec.is-acc .ph-item.is-open .ph-panel p{opacity:1;transition:opacity .45s .12s}
 
   /* der goldene Faden unter dem Symbol des offenen Punkts */
-  .ph.is-acc .ph-th{display:block;position:absolute;left:36px;top:68px;bottom:24px;width:2px;border-radius:2px;background:var(--cd-bd);opacity:0;pointer-events:none;transition:opacity .4s}
-  .ph.is-acc .ph-item{position:relative}
-  .ph.is-acc .ph-item.is-open .ph-th{opacity:1}
+  .ph-sec.is-acc .ph-th{display:block;position:absolute;left:36px;top:68px;bottom:24px;width:2px;border-radius:2px;background:var(--cd-bd);opacity:0;pointer-events:none;transition:opacity .4s}
+  .ph-sec.is-acc .ph-item{position:relative}
+  .ph-sec.is-acc .ph-item.is-open .ph-th{opacity:1}
   .ph-th .ph-fl{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(180deg,var(--gold2),var(--gold3));transform-origin:50% 0;will-change:transform}
   .ph-th .ph-tw{position:absolute;inset:0;opacity:0;will-change:transform}
   .ph-th .ph-dot{position:absolute;left:50%;top:0;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--gold3);box-shadow:0 0 10px 2px rgba(241,217,149,.55)}
@@ -189,9 +189,9 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
 
 /* ---------- Bewegung reduzieren: alles steht still, fertig gezeichnet ---------- */
 @media (prefers-reduced-motion:reduce){
-  .ph *,.ph *::before,.ph *::after{animation:none !important}
+  .ph-sec *,.ph-sec *::before,.ph-sec *::after{animation:none !important}
   .ph-orb,.ph-item,.ph-ic,.ph-pm,.ph-pm::before,.ph-pm::after,.ph-panel,.ph-panel p,.ph-th{transition:none !important}
 }
 
 /* Einbau: außerhalb des Bildschirms steht alles still (Klasse per JS) – spart Akku und Rechenzeit */
-.ph.is-off *,.ph.is-off *::before,.ph.is-off *::after{animation-play-state:paused !important}
+.ph-sec.is-off *,.ph-sec.is-off *::before,.ph-sec.is-off *::after{animation-play-state:paused !important}

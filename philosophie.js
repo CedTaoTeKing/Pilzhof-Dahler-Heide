@@ -7,7 +7,7 @@
      den nächsten. Er läuft nur, solange die Liste im Bild ist.
      Sobald jemand selbst tippt, öffnet sich nichts mehr von allein.
    • „Bewegung reduzieren“ im System: keine Automatik, kein Licht.
-   Optionen am <section class="ph">:
+   Optionen am <section class="ph-sec">:
      data-auto="false"      → Faden/Automatik aus (Akkordeon bleibt)
      data-dauer="12000"     → Zeit pro Punkt in ms (Standard 10000)
    Keine Abhängigkeiten, läuft ohne Build-Schritt.
@@ -186,7 +186,7 @@
   }
 
   function boot() {
-    Array.prototype.forEach.call(document.querySelectorAll(".ph"), init);
+    Array.prototype.forEach.call(document.querySelectorAll(".ph-sec"), init);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
