@@ -209,9 +209,12 @@
   .sg-side{width:100%;align-items:stretch}
   .sg-ctas{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
   .sg-btn-glass{justify-content:center}
-  .sg-foot{left:20px;right:20px;bottom:12px;gap:0;padding-top:8px}
-  .sg-vals li{min-height:28px;font-size:10px;letter-spacing:.16em}
-  .sg-vals li + li::before{margin:0 10px}
+  /* Datum und Werte als zwei feste Zeilen untereinander (kein Flex-Umbruch: Safari kann sie sonst übereinanderlegen) */
+  .sg-foot{display:block;left:20px;right:20px;bottom:14px;padding-top:8px}
+  .sg-live{display:flex;width:-webkit-fit-content;width:fit-content}
+  .sg-vals{flex-wrap:nowrap;margin:4px 0 0}
+  .sg-vals li{flex:none;min-height:24px;font-size:clamp(7.5px,2.55vw,10.5px);line-height:1.4;letter-spacing:.14em}
+  .sg-vals li + li::before{margin:0 clamp(6px,2.3vw,10px)}
   .sg-menu{grid-template-columns:1fr;align-content:end;gap:24px;padding:92px 20px 24px;overflow-y:auto;background:rgba(12,18,15,.86)}
   .sg-menu-links a{font-size:clamp(30px,9vw,40px)}
   .sg-menu-aside{font-size:14px}
