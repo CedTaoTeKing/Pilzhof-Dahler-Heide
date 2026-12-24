@@ -156,7 +156,7 @@
       if (!pt || !orb) return;
       var p = local(root, pt.x, pt.y);
       orb.style.left = p.x + "px";
-      orb.style.top = p.y + "px";
+      orb.style.top = Math.max(p.y, orb.offsetHeight * 0.58) + "px";   // nie über die Kante zum Hero
     }
     root.addEventListener("pointermove", function (e) {
       if (mqReduce.matches) return;
@@ -185,7 +185,15 @@
     setInterval(frame, 250);   // Rückfall, falls der Browser Frames drosselt
   }
 
+  /* Beide Sonnenhälften (Hero + Philosophie) auf denselben Drehwinkel setzen */
+  function syncSun() {
+    Array.prototype.forEach.call(document.querySelectorAll(".ph-sonne .ph-gills"), function (g) {
+      if (g.getAnimations) g.getAnimations().forEach(function (a) { a.startTime = 0; });
+    });
+  }
+
   function boot() {
+    syncSun();
     Array.prototype.forEach.call(document.querySelectorAll(".ph-sec"), init);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

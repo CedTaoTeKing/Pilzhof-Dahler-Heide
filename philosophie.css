@@ -22,7 +22,8 @@
   --au1:rgba(228,199,127,.2);--au2:rgba(96,148,108,.28);--au3:rgba(58,122,112,.24);
   --gill:rgba(228,199,127,.26);--grain-o:.22;
   position:relative;overflow:hidden;padding:128px 48px 140px;color:var(--ink);
-  background:radial-gradient(1200px 720px at 26% -8%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg);
+  margin-top:-1px;            /* keine Haarlinie zum Hero */
+  background:radial-gradient(1200px 520px at 22% 58%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg);
   font-family:"SG Hanken",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   line-height:normal;isolation:isolate;            /* Einbau: styles.css setzt body auf 1.7 */
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale
@@ -44,14 +45,20 @@
 /* ---------- Hintergrund: Licht, Lamellen-Rosette, Sporen, Korn ---------- */
 .ph-bg{position:absolute;inset:0;pointer-events:none}
 .ph-au{position:absolute;border-radius:50%}
-.ph-a1{right:-240px;top:-300px;width:980px;height:980px;background:radial-gradient(closest-side,var(--au1),rgba(0,0,0,0));animation:ph-dr1 26s ease-in-out infinite}
 .ph-a2{left:-320px;top:30%;width:960px;height:960px;background:radial-gradient(closest-side,var(--au2),rgba(0,0,0,0));animation:ph-dr2 32s ease-in-out infinite}
 .ph-a3{right:6%;bottom:-520px;width:920px;height:920px;background:radial-gradient(closest-side,var(--au3),rgba(0,0,0,0));animation:ph-dr3 28s ease-in-out infinite}
-@keyframes ph-dr1{50%{transform:translate(-90px,70px) scale(1.08)}}
 @keyframes ph-dr2{50%{transform:translate(100px,-60px) scale(1.12)}}
 @keyframes ph-dr3{50%{transform:translate(-70px,-80px) scale(.94)}}
 
-.ph-gills{position:absolute;right:-250px;top:-330px;width:820px;height:820px;border-radius:50%;animation:ph-spin 180s linear infinite}
+/* Die Sonne liegt genau auf der Nahtstelle von Hero und Philosophie: Sie steht in beiden Sektionen an
+   derselben Stelle, jede zeigt ihre Hälfte. Beide Hälften drehen synchron (js setzt den gleichen Startpunkt). */
+.ph-sonne{--gr:1120px;--sch:1500px;--gill:rgba(228,199,127,.3);position:absolute;right:190px;width:0;height:0;pointer-events:none}
+.ph-bg .ph-sonne{top:1px}
+.sg-hp > .ph-sonne{bottom:0;z-index:-1}
+.ph-schein,.ph-gills{position:absolute;border-radius:50%}
+.ph-schein{left:calc(var(--sch) / -2);top:calc(var(--sch) / -2);width:var(--sch);height:var(--sch);
+  background:radial-gradient(closest-side,rgba(241,217,149,.34),rgba(228,199,127,.2) 24%,rgba(228,199,127,.08) 58%,rgba(228,199,127,0))}
+.ph-gills{left:calc(var(--gr) / -2);top:calc(var(--gr) / -2);width:var(--gr);height:var(--gr);animation:ph-spin 180s linear infinite}
 .ph-gills::before,.ph-gills::after{content:"";position:absolute;inset:0;border-radius:50%}
 .ph-gills::before{background:repeating-conic-gradient(var(--gill) 0deg .4deg,rgba(0,0,0,0) .4deg 5deg);
   -webkit-mask:radial-gradient(circle,rgba(0,0,0,0) 0 16%,#000 17.5% 58%,rgba(0,0,0,0) 70%);mask:radial-gradient(circle,rgba(0,0,0,0) 0 16%,#000 17.5% 58%,rgba(0,0,0,0) 70%)}
@@ -70,7 +77,7 @@
 .ph-spores i:nth-child(8){left:95%;animation-delay:-12s;animation-duration:22s}
 @keyframes ph-spore{0%{opacity:0;transform:translate(0,0)}10%{opacity:.6}50%{transform:translate(26px,-700px)}88%{opacity:.35}100%{opacity:0;transform:translate(-12px,-1400px)}}
 
-.ph-grain{position:absolute;inset:0;opacity:var(--grain-o);mix-blend-mode:overlay;background-size:180px 180px;
+.ph-grain{position:absolute;inset:0;-webkit-mask:linear-gradient(rgba(0,0,0,0),#000 260px);mask:linear-gradient(rgba(0,0,0,0),#000 260px);opacity:var(--grain-o);mix-blend-mode:overlay;background-size:180px 180px;
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 
 /* weiches Licht, folgt Maus oder Finger (js) */
@@ -126,13 +133,11 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
 
 /* ---------- Handy: ruhige Glas-Liste ---------- */
 @media (max-width:640px){
-  .ph-sec{padding:76px 20px 72px;background:radial-gradient(700px 520px at 20% -6%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg)}
+  .ph-sec{padding:76px 20px 72px;background:radial-gradient(700px 480px at 20% 55%,var(--bg-hi),rgba(0,0,0,0) 72%),var(--bg)}
+  .ph-sonne{--gr:660px;--sch:860px;--gill:rgba(228,199,127,.24);right:44px}
   .ph-wrap{max-width:480px}
-  .ph-a1{right:-260px;top:-240px;width:620px;height:620px}
   .ph-a2{left:-320px;top:34%;width:640px;height:640px}
   .ph-a3{right:-240px;bottom:-280px;width:600px;height:600px}
-  .ph-gills{right:-230px;top:-290px;width:520px;height:520px}
-  .ph-sec{--gill:rgba(228,199,127,.2)}
   .ph--hell{--gill:rgba(160,124,48,.2)}
   .ph-orb{left:70%;top:66%;width:440px;height:440px;margin:-220px 0 0 -220px}
 
@@ -189,9 +194,10 @@ br.ph-m{display:none}          /* Umbrüche nur fürs Handy */
 
 /* ---------- Bewegung reduzieren: alles steht still, fertig gezeichnet ---------- */
 @media (prefers-reduced-motion:reduce){
-  .ph-sec *,.ph-sec *::before,.ph-sec *::after{animation:none !important}
+  .ph-sec *,.ph-sec *::before,.ph-sec *::after,.ph-sonne *{animation:none !important}
   .ph-orb,.ph-item,.ph-ic,.ph-pm,.ph-pm::before,.ph-pm::after,.ph-panel,.ph-panel p,.ph-th{transition:none !important}
 }
 
 /* Einbau: außerhalb des Bildschirms steht alles still (Klasse per JS) – spart Akku und Rechenzeit */
 .ph-sec.is-off *,.ph-sec.is-off *::before,.ph-sec.is-off *::after{animation-play-state:paused !important}
+.ph-sec.is-off .ph-gills{animation-play-state:running !important}   /* bleibt synchron zur Hälfte im Hero */
