@@ -54,7 +54,7 @@
     var aus = function () { try { return !!localStorage.getItem("umami.disabled"); } catch (e) { return false; } };
     var zeige = function () {
       knopf.textContent = aus() ? "Zählung wieder erlauben" : "Meine Besuche nicht zählen";
-      status.textContent = aus() ? "Deine Besuche werden in diesem Browser nicht gezählt." : "Deine Besuche werden derzeit anonym gezählt.";
+      status.textContent = aus() ? "Die Zählung ist aus." : "Die Zählung ist an.";
     };
     knopf.hidden = false;
     knopf.addEventListener("click", function () {
