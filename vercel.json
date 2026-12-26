@@ -27,7 +27,7 @@
     },
     {
       "source": "/datenschutz",
-      "destination": "/index.html"
+      "destination": "/datenschutz.html"
     }
   ],
   "headers": [
